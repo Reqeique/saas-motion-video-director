@@ -5,8 +5,8 @@ Directive AI agent skill for directing, specifying, and generating AI SaaS produ
 ## Structure
 
 - `SKILL.md` — Core directive workflow, optical-flow physics rules, hard bans, and QA gates
-- `references/master-spec.json` — Production JSON parameter spec (`v3.0.0`) with measured optical-flow motion physics, 4 archetype presets, easing curves, audio targets, and anti-patterns
-- `references/scene-primitives.md` — 12 reusable 30fps scene blueprints (`P1`–`P12`)
+- `references/master-spec.json` — Production JSON parameter spec (`v3.1.0`) with measured optical-flow motion physics, 5 archetype presets (including `repo_authentic_monochrome`), kinetic cursor physics, optical shader refraction, genre-driven audio presets, easing curves, and anti-patterns
+- `references/scene-primitives.md` — 12 reusable 30fps scene blueprints (`P1`–`P12`) plus Surface Textures, Optical Shader Refraction, and Headless Chromium Rendering recipes
 - `references/anti-patterns.md` — Banned motion, typography, UI, lighting, and audio clichés with required replacements
 
 ## Usage
