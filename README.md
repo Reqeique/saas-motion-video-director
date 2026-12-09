@@ -1,12 +1,12 @@
 # saas-motion-video-director
 
-Directive AI agent skill for directing, specifying, and generating AI SaaS product launch and UI motion-design sizzle videos (20-95s, 16:9, 30fps) without live-action actors.
+Directive AI agent skill for directing, specifying, and generating AI SaaS product launch and UI motion-design sizzle videos (20-95s, 16:9, 30fps) calibrated with 30fps Farneback dense optical flow and Lucas-Kanade affine camera tracking—strictly excluding live-action actors.
 
 ## Structure
 
-- `SKILL.md` — Core directive workflow, non-negotiable rules, hard bans, and QA gates
-- `references/master-spec.json` — Production JSON parameter spec (`v2.1.0`) with 4 visual archetype presets, easing physics, audio targets, and anti-patterns
-- `references/scene-primitives.md` — 7 reusable 30fps scene blueprints (`P1`–`P7`)
+- `SKILL.md` — Core directive workflow, optical-flow physics rules, hard bans, and QA gates
+- `references/master-spec.json` — Production JSON parameter spec (`v3.0.0`) with measured optical-flow motion physics, 4 archetype presets, easing curves, audio targets, and anti-patterns
+- `references/scene-primitives.md` — 12 reusable 30fps scene blueprints (`P1`–`P12`)
 - `references/anti-patterns.md` — Banned motion, typography, UI, lighting, and audio clichés with required replacements
 
 ## Usage
