@@ -13,7 +13,7 @@ Use these 12 modular scene blueprints (verified via optical-flow and peak-frame 
 
 - **Duration**: 2.5-6.0s (75-180 frames)
 - **Layer Stack**: `#FAFAFA` canvas -> macro-zoomed command bar (`1.6x-2.0x`, `radius: 20px`) or frosted glassmorphism pill (`blur: 24px`) -> blinking caret + typed prompt (`18-26 chars/sec`).
-- **Motion**: `translateY: 40px -> 0` (`320ms`), continuous `8.5-13%/s` push-in while typing, submit pill pulses on Enter.
+- **Motion**: `translateY: 40px -> 0` (`320ms`), macro zoom-and-follow (`2.10x -> 2.24x`) panning horizontally in lockstep with the blinking caret as text types, then smooth pull-back to frame the submit CTA.
 - **SFX**: `keystroke_soft` every 2nd char; `ui_click_crisp` on submit.
 
 ## P3_AGENT_APPROVAL_STACK
@@ -27,7 +27,7 @@ Use these 12 modular scene blueprints (verified via optical-flow and peak-frame 
 
 - **Duration**: 2.0-4.5s (60-135 frames)
 - **Layer Stack**: Radial glow backdrop -> rebuilt vector UI plane (`perspective(1200px) rotateX(8deg) rotateY(-12deg) rotateZ(-3deg)`) -> peripheral tilt-shift mask (`blur: 8-12px` outside 45% focal band).
-- **Motion**: Continuous slow orbit (`rotateY: -14deg -> -6deg`) + `13-20%/s` active zoom drift.
+- **Motion**: Continuous orbit + **cursor-coupled UI block panning** (pan and zoom the entire UI plane toward each hovered card/panel/button while computing live cursor waypoints via `getBoundingClientRect()`).
 - **SFX**: `riser_soft` leading in; `chip_pop` on focal widget.
 
 ## P5_MOBILE_CHAT_STREAM
@@ -93,3 +93,19 @@ Use these 12 modular scene blueprints (verified via optical-flow and peak-frame 
   - **Full-Screen Checkmark Confirm**: Soft radial accent wash + crisp animated vector checkmark stroke (`280ms`).
   - **Minimal Ring Loader**: Thin `1.5px` segmented white ring spinning on `#0D0C1D` dark reset beat.
 - **SFX**: `spinner_tick` or `chime_confirm`.
+
+
+## Surface Textures, Optical Shader Refraction & Render Performance
+
+### Split Screen-Grain Architecture
+- **Static Micro-Pixel Grain (UI Blocks Only)**: Generate a subtle `128x128` monochrome micro-pixel + 2px subpixel-grid PNG tile and lock it onto UI containers via `::after` (`opacity: 0.25-0.32`, `image-rendering: pixelated`). Because it is static and attached to the card, it moves/tilts/zooms with the UI without boiling or fuzzing text.
+- **Animated Film Grain (Title Cards & Outro Only)**: Render a deterministic 30fps PRNG grain canvas (`480x270`, `opacity: 0.04-0.06`, no `mix-blend-mode`) exclusively on non-UI kinetic typography and outro cards.
+
+### Dual-Layer Optical Shader Refraction
+- **WebGL GLSL Overlay (`480x270` upscaled bilinearly to `1080p`)**: Compute Snell-inspired fluted-glass caustics with Abbe RGB dispersion, subtle peripheral curved-lens edge bevels, and a cursor-coupled Fresnel lens halo + expanding click shockwave.
+- **Live DOM Pixel Refraction (`#optical-refract` SVG filter)**: Apply `<feDisplacementMap>` + subtle R/B `<feOffset>` chromatic dispersion to the scene wrapper strictly during shot cuts and click impulses (`0.25-0.35s` decay), relaxing to `filter: none` on steady reading frames so UI text remains razor-sharp.
+
+### Deterministic Headless Chromium / HyperFrames Rendering Notes
+- Launch headless Chromium with `--enable-unsafe-swiftshader` when WebGL shaders are present.
+- Avoid full-screen CSS `mix-blend-mode` on 30fps noise canvases; pipe CDP `Page.captureScreenshot({ format: "jpeg", quality: 96 })` (`-vcodec mjpeg`) directly into FFmpeg H.264 (`-crf 17`) for fast 840-frame renders.
+- Base64-inline local `.ttf`/`.woff2` fonts when exporting a standalone single-file HTML preview.

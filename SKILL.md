@@ -11,7 +11,7 @@ Direct and engineer high-polish AI SaaS product launch videos driven by rebuilt 
 
 Before generating any spec, storyboard, or video code, consult all three bundled references:
 
-- `references/master-spec.json` (`v3.0.0`) for optical-flow physics benchmarks, 4 archetype presets, easing curves, audio targets, anti-patterns, and QA gates.
+- `references/master-spec.json` (`v3.1.0`) for optical-flow physics benchmarks, 5 archetype presets, easing curves, audio targets, anti-patterns, and QA gates.
 - `references/scene-primitives.md` for all 12 reusable 30fps scene blueprints (`P1`-`P12`), layer stacks, and timing recipes.
 - `references/anti-patterns.md` for banned motion, typography, UI, lighting, and audio clichés with required replacements.
 
@@ -28,8 +28,10 @@ Before generating any spec, storyboard, or video code, consult all three bundled
 3. **Enforce Onset-Synced Cuts**: Align 75-100% of scene cuts and major UI arrivals to audio onsets and SFX transients (clicks, pops, whooshes, sub-hits) rather than locking blindly to musical downbeats.
 4. **Calibrate to Optical-Flow Physics**: Keep motion bursts to `200-420ms` peaking at `t=0.33` (expo-out arrivals) or `t=0.44-0.47` (asymmetric whip transitions). Maintain active camera zoom drift (`8.5-20.6%/s`) on 41-74% of sizzle frames, with whip-zoom peaks of `120-306%/s` and `2200-6300 px/s` at 1080p.
 5. **Match Axis to Format**: Drive desktop/event sizzles primarily horizontally (`65-79%` lateral sweeps/orbits) and mobile/agent feeds vertically (`46-55%` scroll/card promotions).
-6. **Enforce Light/Dark Polarity Rhythm**: Alternate crisp light UI canvases (`#FFFFFF` / `#F8FAFC`) with pure dark kinetic breaks (`#000000` / `#06152B` / `#0D0C1D`) or radial ambient mesh glows.
+6. **Enforce Light/Dark Polarity Rhythm**: Alternate crisp light UI canvases (`#FFFFFF` / `#FAFAFA`) with dark kinetic breaks (`#09090B` / `#000000` / `#0D0C1D`) matching the product palette—never force `#06152B` blue glows onto monochrome/neutral apps.
 7. **Cap Frame Complexity**: Limit every kinetic title card to 1-5 words and every UI shot to one focal interaction at a time.
+8. **Strict Repo-UI Fidelity**: When a target repository is provided, every UI shot must come strictly from real components and real brand marks in the repo—never invent custom SVG diagrams, split-screen feature blocks, or placeholder monogram logo badges.
+9. **Bundle Custom Fonts Locally**: Never rely on external font CDNs that silently fall back to system fonts in headless Chromium; embed local or base64-inlined `@font-face` fonts (`Host Grotesk`, `JetBrains Mono`, etc.) and avoid defaulting to `Instrument Serif`.
 
 ## Hard Bans (What to Avoid)
 
@@ -38,11 +40,11 @@ Reject any draft, spec, or code containing these clichés (full table in `refere
 - **No generic opacity fade-ins** (`opacity: 0 -> 1` alone): Replace with `word_blur_rack` (`blur: 16px -> 0px` + scale) or `panel_enter` (`translateY` + exponential ease-out).
 - **No cross-dissolves or PowerPoint wipes**: Replace with 0-frame onset hard cuts, 8-frame whip-zooms, 9-frame Z-axis typography fly-throughs (`P8`), or 11-frame 3D card edge flips (`P9`).
 - **No linear or symmetrical `ease-in-out` UI entrances**: Always use `cubic-bezier(0.16, 1, 0.3, 1)` peaking at `t=0.33` for panels and spring `(320, 24, 0.9)` for small chips/buttons.
-- **No straight-line cursor travel**: Move cursors on quadratic bezier arcs (`280-420ms`) with pre-click deceleration and `1 -> 0.92 -> 1` click squash.
+- **No stiff or tiny cursors**: Use a consistent `48-56px` cursor on quadratic bezier arcs (`280-420ms`) with velocity-reactive banking (`±18deg`), subtle speed stretch, 2 motion-trail ghosts on fast swoops, spring click squash (`1 -> 0.80 -> 1`), dual click ripples, and cursor-coupled UI block panning.
 - **No rubber-band bounce on large cards**: Restrict spring overshoot to compact pills, badges, and buttons (`<= 160px`).
 - **No static dead holds > 0.8s**: Keep continuous `8.5-18%/s` zoom drift or `24-140 px/s` pan drift during reading beats.
 - **No AI slop motifs**: Ban glowing neon brains, floating circuit lines, purple matrix grids, and excessive sparkle badges; use SVG branch connectors, gradient shimmer status text, and clean approval cards (`P12`).
-- **No silent UI interactions**: Every keystroke burst, click, card pop, and transition must carry a timed Foley SFX cue.
+- **No silent UI interactions or stock whoosh/ding spam**: Pair typing and clicks with dry tactile Foley, and let genre-driven music transients (e.g., 130 BPM dark Phonk, minimal techno) carry cuts instead of forcing stock whooshes or chimes.
 
 ## Execution Workflow
 
@@ -54,6 +56,7 @@ Select one preset from `references/master-spec.json` (`preset_archetypes`):
 - `agentic_violet_workspace` (45-95s, 95-110 BPM): AI copilot/agent platforms using macro-zoomed prompt bars, gradient shimmer status, approval card stacks, and full-screen confirm wipes.
 - `mobile_editorial_dark` (30-50s, 115-130 BPM): Consumer/vertical AI mobile apps pairing serif agent copy + sans user prompts inside a phone bezel on `#000000` with SVG branch diagrams.
 - `event_gradient_kinetic` (20-35s, 98-118 BPM): Fast launches or teasers driven by word-level blur-rack typography, gradient hero stat counters, and 3D Z-depth parallax clouds.
+- `repo_authentic_monochrome` (22-45s, 120-136 BPM): Developer tools and modern monochrome/shadcn SaaS apps using `#09090B`/`#FAFAFA` polarity flips, strict repo-UI fidelity, kinetic cursor-coupled UI panning, static micro-pixel UI grain, title-card film grain, optional optical shader refraction, and genre-driven percussion (e.g., dark Phonk).
 
 ### Step 2: Build the 5-Act Beat Sheet
 
@@ -77,7 +80,7 @@ For each shot, specify exact `start_s`, `end_s`, `frame_range` (30fps), `primiti
 ### Step 4: Map Audio and SFX Onsets
 
 - Match instrumental electronic/ambient-tech score to archetype BPM; mix RMS `-16` to `-12 dBFS` (or `-24` to `-19 dBFS` under VO).
-- Place discrete SFX on every cut and UI event (`keystroke_soft`, `ui_click_crisp`, `chip_pop`, `whoosh_filtered` at `-4f`, `whoosh_heavy` at `-5f`, `sub_hit_low`, `riser_soft` at `-15f`, `spinner_tick`, `chime_confirm`).
+- Choose a genre-appropriate score preset (`dark_phonk_130bpm`, `minimal_percussive_tech`, or `ambient_electronic_foley`). For modern dev tools, let music transients carry cuts and keep Foley to dry tactile `keystroke_soft` + `ui_click_crisp` rather than stock whooshes or chimes.
 
 ### Step 5: Run Mandatory QA Gates Before Delivery
 
@@ -89,3 +92,6 @@ Verify every gate passes before outputting the final JSON spec or code:
 - [ ] Every kinetic card has <= 5 words and contrast ratio >= 7:1.
 - [ ] Median micro-event interval is <= 0.60s and no static hold exceeds 0.80s.
 - [ ] At least 75% of shot cuts align with a named SFX or audio onset cue.
+- [ ] Strict repo-UI fidelity: zero invented SVG diagrams, split slop blocks, or placeholder monogram badges when a repo is provided.
+- [ ] All custom fonts are locally bundled or base64-inlined (zero silent system-font fallback).
+- [ ] Surface textures are properly split: static micro-pixel grain on UI blocks only; subtle animated film grain on title/outro cards only.
