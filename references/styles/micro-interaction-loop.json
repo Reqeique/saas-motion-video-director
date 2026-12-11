@@ -2,7 +2,10 @@
   "module_id": "micro_interaction_loop",
   "intent": "Ultra-short social/X feature teaser or dev/design tool micro-demo built for seamless infinite autoplay.",
   "reference_benchmark": "benjitaylor-2036497249589739870.mp4 (13.13s, 8 shots, 147.7 BPM, 0.857 onset sync)",
-  "runtime_s": [10, 18],
+  "runtime_s": [
+    10,
+    18
+  ],
   "seamless_loop_to_frame_0": true,
   "palette": {
     "canvas": "#FFFFFF",
@@ -14,48 +17,151 @@
   "typography": {
     "kinetic_title_cards_pct": 0,
     "ui_labels_only": true,
-    "primary_sans": ["Inter", "SF Pro Display"],
-    "micro_labels": ["dimension_badges_WxH", "suggested_action_pills", "dark_popover_menu_items"]
+    "primary_sans": [
+      "Inter",
+      "SF Pro Display"
+    ],
+    "micro_labels": [
+      "dimension_badges_WxH",
+      "suggested_action_pills",
+      "dark_popover_menu_items"
+    ]
   },
   "ui_treatment": {
     "dimension_mode": "flat_orthographic_2d",
     "tilt_2_5d_deg": 0,
     "skeleton_wireframe_abstraction": true,
-    "macro_zoom_factor": [3.5, 6.0],
-    "signature_elements": ["floating_dark_pill_toolbar", "live_resize_handles", "curved_svg_bezier_move_tether", "dark_command_popover"]
+    "macro_zoom_factor": [
+      3.5,
+      6.0
+    ],
+    "signature_elements": [
+      "floating_dark_pill_toolbar",
+      "live_resize_handles",
+      "curved_svg_bezier_move_tether",
+      "dark_command_popover"
+    ]
   },
   "motion_physics": {
     "static_frames_max_pct": 10,
-    "active_motion_target_pct": [50, 70],
-    "median_shot_s": [1.1, 2.0],
-    "median_active_zoom_pct_s": [20.0, 30.0],
-    "whip_zoom_p99_pct_s": [220, 320],
-    "velocity_envelope_1080p_px_s": {"median": [250, 380], "p90": [1500, 2200], "p99_whip": [6500, 17600]},
+    "active_motion_target_pct": [
+      50,
+      70
+    ],
+    "median_shot_s": [
+      1.1,
+      2.0
+    ],
+    "median_active_zoom_pct_s": [
+      20.0,
+      30.0
+    ],
+    "whip_zoom_p99_pct_s": [
+      220,
+      320
+    ],
+    "velocity_envelope_1080p_px_s": {
+      "median": [
+        250,
+        380
+      ],
+      "p90": [
+        1500,
+        2200
+      ],
+      "p99_whip": [
+        6500,
+        17600
+      ]
+    },
     "dominant_axis": "horizontal_75_to_80_pct",
     "easing_handoff": {
       "whip_exit": "cubic-bezier(0.7, 0, 0.95, 0.2) (peak_pos_ratio 0.90-0.96)",
       "whip_arrival": "cubic-bezier(0.12, 1, 0.22, 1) (peak_pos_ratio 0.06-0.20)",
       "in_place_morph": "spring(stiffness=340, damping=26, mass=0.85)"
     },
-    "allowed_flash_bridge_frames": [4, 6]
+    "allowed_flash_bridge_frames": [
+      4,
+      6
+    ]
   },
-  "allowed_primitives": ["P13_LIVE_WIREFRAME_MANIPULATION"],
+  "allowed_primitives": [
+    "P13_LIVE_WIREFRAME_MANIPULATION"
+  ],
   "act_structure": [
-    {"act": 1, "name": "toolbar_hook", "share_pct": [0, 15], "action": "Centered dark pill -> macro whip-zoom -> icon insert morph -> click"},
-    {"act": 2, "name": "canvas_and_resize", "share_pct": [15, 40], "action": "Whip-out to skeleton canvas -> macro zoom -> corner-handle resize with WxH badge"},
-    {"act": 3, "name": "move_and_insert", "share_pct": [40, 95], "action": "Drag-move with curved Bezier tether -> dark popover select -> drag-draw component -> macro verify"},
-    {"act": 4, "name": "loop_reset", "share_pct": [95, 100], "action": "High-speed white whip-out snapping cleanly to exact frame-0 toolbar pill"}
+    {
+      "act": 1,
+      "name": "toolbar_hook",
+      "share_pct": [
+        0,
+        15
+      ],
+      "action": "Centered dark pill -> macro whip-zoom -> icon insert morph -> click"
+    },
+    {
+      "act": 2,
+      "name": "canvas_and_resize",
+      "share_pct": [
+        15,
+        40
+      ],
+      "action": "Whip-out to skeleton canvas -> macro zoom -> corner-handle resize with WxH badge"
+    },
+    {
+      "act": 3,
+      "name": "move_and_insert",
+      "share_pct": [
+        40,
+        95
+      ],
+      "action": "Drag-move with curved Bezier tether -> dark popover select -> drag-draw component -> macro verify"
+    },
+    {
+      "act": 4,
+      "name": "loop_reset",
+      "share_pct": [
+        95,
+        100
+      ],
+      "action": "High-speed white whip-out snapping cleanly to exact frame-0 toolbar pill"
+    }
   ],
   "audio": {
-    "bpm": [135, 155],
-    "rms_dbfs_social_loop": [-37.0, -24.0],
-    "rms_dbfs_youtube_promo": [-16.0, -14.0],
+    "bpm": [
+      135,
+      155
+    ],
+    "rms_dbfs_social_loop": [
+      -37.0,
+      -24.0
+    ],
+    "rms_dbfs_youtube_promo": [
+      -16.0,
+      -14.0
+    ],
     "voiceover": false
   },
   "module_qa_gates": [
-    {"id": "zero_title_cards", "rule": "kinetic_title_cards_pct == 0"},
-    {"id": "flat_2d_consistency", "rule": "tilt_2_5d_deg == 0"},
-    {"id": "loop_continuity", "rule": "last_frame_matches_first_frame == true"},
-    {"id": "low_static", "rule": "static_frames_pct <= 10"}
-  ]
+    {
+      "id": "zero_title_cards",
+      "rule": "kinetic_title_cards_pct == 0"
+    },
+    {
+      "id": "flat_2d_consistency",
+      "rule": "tilt_2_5d_deg == 0"
+    },
+    {
+      "id": "loop_continuity",
+      "rule": "last_frame_matches_first_frame == true"
+    },
+    {
+      "id": "low_static",
+      "rule": "static_frames_pct <= 10"
+    }
+  ],
+  "ui_system_inheritance": {
+    "default": "coss_ui_particles (@coss/style)",
+    "enforcement": "ABSOLUTE_HARD_REQUIREMENT unless user provides their own UI reference",
+    "rule": "Use coss ui Particles default colors, alpha borders, 0.625rem radius, and Inter/Geist Mono fonts from shared-invariants.json for all UI components. Module palette accents apply only to ambient backdrop blooms or when overridden by a user-supplied UI reference."
+  }
 }

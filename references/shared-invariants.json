@@ -1,12 +1,112 @@
 {
-  "schema_version": "4.0.0",
+  "schema_version": "4.2.0",
   "scope": "universal_invariants_all_modules",
   "delivery": {
-    "resolution_px": [1920, 1080],
+    "resolution_px": [
+      1920,
+      1080
+    ],
     "aspect_ratio": "16:9",
     "fps": 30,
     "safe_margin_pct": 6,
     "color_space": "sRGB_Rec709"
+  },
+  "default_ui_system": {
+    "enforcement": "ABSOLUTE_HARD_REQUIREMENT",
+    "override_condition": "ONLY override when the user explicitly provides their own UI reference (screenshots, Figma, brand kit, custom design tokens, or named component library).",
+    "library": "coss ui Particles",
+    "catalog_url": "https://coss.com/ui/particles",
+    "styling_docs_url": "https://coss.com/ui/docs/styling",
+    "preset": "@coss/style",
+    "stack": "Base UI + Tailwind CSS v4",
+    "cli_init": "pnpm dlx shadcn@latest init @coss/style",
+    "precedence": "Overrides style-module UI colors, borders, radii, and fonts whenever no user UI reference is supplied. Style modules retain authority over camera rig, motion physics, polarity rhythm, framing, and pacing.",
+    "default_fonts": {
+      "font_sans": "Inter",
+      "font_heading": "var(--font-sans) (Inter, paired with font-semibold or font-bold)",
+      "font_mono": "Geist Mono"
+    },
+    "default_radius": "0.625rem",
+    "border_and_depth_philosophy": "Translucent alpha borders (--border, --input) mixed with subtle bottom shadows for crisp edge contrast instead of solid borders or heavy black drop shadows.",
+    "tokens_light_root": {
+      "background": "var(--color-white)",
+      "foreground": "var(--color-neutral-800)",
+      "card": "var(--color-white)",
+      "card_foreground": "var(--color-neutral-800)",
+      "popover": "var(--color-white)",
+      "popover_foreground": "var(--color-neutral-800)",
+      "primary": "var(--color-neutral-800)",
+      "primary_foreground": "var(--color-neutral-50)",
+      "secondary": "--alpha(var(--color-black) / 4%)",
+      "secondary_foreground": "var(--color-neutral-800)",
+      "muted": "--alpha(var(--color-black) / 4%)",
+      "muted_foreground": "color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black))",
+      "accent": "--alpha(var(--color-black) / 4%)",
+      "accent_foreground": "var(--color-neutral-800)",
+      "border": "--alpha(var(--color-black) / 8%)",
+      "input": "--alpha(var(--color-black) / 10%)",
+      "ring": "var(--color-neutral-400)",
+      "sidebar": "var(--color-neutral-50)",
+      "sidebar_border": "--alpha(var(--color-black) / 6%)",
+      "destructive": "var(--color-red-500)",
+      "destructive_foreground": "var(--color-red-700)",
+      "info": "var(--color-blue-500)",
+      "info_foreground": "var(--color-blue-700)",
+      "success": "var(--color-emerald-500)",
+      "success_foreground": "var(--color-emerald-700)",
+      "warning": "var(--color-amber-500)",
+      "warning_foreground": "var(--color-amber-700)"
+    },
+    "tokens_dark": {
+      "background": "color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white))",
+      "foreground": "var(--color-neutral-100)",
+      "card": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+      "card_foreground": "var(--color-neutral-100)",
+      "popover": "color-mix(in srgb, var(--background) 98%, var(--color-white))",
+      "popover_foreground": "var(--color-neutral-100)",
+      "primary": "var(--color-neutral-100)",
+      "primary_foreground": "var(--color-neutral-800)",
+      "secondary": "--alpha(var(--color-white) / 4%)",
+      "secondary_foreground": "var(--color-neutral-100)",
+      "muted": "--alpha(var(--color-white) / 4%)",
+      "muted_foreground": "color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white))",
+      "accent": "--alpha(var(--color-white) / 4%)",
+      "accent_foreground": "var(--color-neutral-100)",
+      "border": "--alpha(var(--color-white) / 6%)",
+      "input": "--alpha(var(--color-white) / 8%)",
+      "ring": "var(--color-neutral-500)",
+      "sidebar": "color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white))",
+      "sidebar_border": "--alpha(var(--color-white) / 5%)",
+      "destructive": "color-mix(in srgb, var(--color-red-500) 90%, var(--color-white))",
+      "destructive_foreground": "var(--color-red-400)",
+      "info": "var(--color-blue-500)",
+      "info_foreground": "var(--color-blue-400)",
+      "success": "var(--color-emerald-500)",
+      "success_foreground": "var(--color-emerald-400)",
+      "warning": "var(--color-amber-500)",
+      "warning_foreground": "var(--color-amber-400)"
+    },
+    "hyperframes_build_enforcement": {
+      "mandatory": true,
+      "pipeline_doc": "references/coss-ui-hyperframes-pipeline.md",
+      "required_build_dir": "ui-src/",
+      "required_bundler": "Vite + React + TypeScript + Tailwind CSS v4",
+      "required_outputs": [
+        "assets/ui/coss-bundle.js",
+        "assets/ui/coss-bundle.css"
+      ],
+      "required_local_fonts": [
+        "@fontsource/inter",
+        "@fontsource/geist-mono"
+      ],
+      "required_root_isolation": "className='isolate relative font-sans'",
+      "forbidden_shortcuts": [
+        "hand_coding_fake_html_css_cards_instead_of_coss_ui",
+        "babel_standalone_in_hyperframes_html",
+        "remote_cdn_tailwind_react_or_fonts_in_hyperframes_html",
+        "unbundled_tsx_in_hyperframes_html"
+      ]
+    }
   },
   "universal_laws": {
     "live_action_human_pct": 0,
@@ -18,8 +118,15 @@
       "style": "macos_black_arrow_white_stroke",
       "size_px": 36,
       "travel_curve": "quadratic_bezier",
-      "travel_ms": [240, 420],
-      "click_squash_scale": [1.0, 0.92, 1.0],
+      "travel_ms": [
+        240,
+        420
+      ],
+      "click_squash_scale": [
+        1.0,
+        0.92,
+        1.0
+      ],
       "click_squash_ms": 140
     },
     "forbidden_motion": [
@@ -30,29 +137,93 @@
       "simultaneous_all_at_once_element_dump"
     ],
     "forbidden_visuals": [
+      "inventing_custom_ui_tokens_or_non_coss_components_without_user_ui_reference",
       "live_action_humans_hands_or_desk_monitors",
       "ai_slop_neon_brains_circuits_matrix_grids",
       "harsh_black_drop_shadows_on_light_cards",
-      "flat_mid_grey_unstyled_backgrounds"
+      "flat_mid_grey_unstyled_backgrounds",
+      "babel_standalone_or_hand_coded_fake_coss_html"
     ],
     "universal_sfx_catalog": [
-      {"id": "keystroke_soft", "offset_frames": 0, "trigger": "each_2nd_typed_char"},
-      {"id": "ui_click_crisp", "offset_frames": 0, "trigger": "cursor_click_frame"},
-      {"id": "chip_pop", "offset_frames": 0, "trigger": "badge_pill_or_icon_insert"},
-      {"id": "whoosh_filtered", "offset_frames": -4, "trigger": "whip_or_slide_transition"},
-      {"id": "whoosh_heavy", "offset_frames": -5, "trigger": "z_axis_type_flythrough"},
-      {"id": "sub_hit_low", "offset_frames": 0, "trigger": "dark_title_or_polarity_cut"},
-      {"id": "riser_soft", "offset_frames": -15, "trigger": "hero_reveal"},
-      {"id": "spinner_tick", "offset_frames": 0, "trigger": "agent_thinking_start"},
-      {"id": "chime_confirm", "offset_frames": 0, "trigger": "completion_or_logo_lock"}
+      {
+        "id": "keystroke_soft",
+        "offset_frames": 0,
+        "trigger": "each_2nd_typed_char"
+      },
+      {
+        "id": "ui_click_crisp",
+        "offset_frames": 0,
+        "trigger": "cursor_click_frame"
+      },
+      {
+        "id": "chip_pop",
+        "offset_frames": 0,
+        "trigger": "badge_pill_or_icon_insert"
+      },
+      {
+        "id": "whoosh_filtered",
+        "offset_frames": -4,
+        "trigger": "whip_or_slide_transition"
+      },
+      {
+        "id": "whoosh_heavy",
+        "offset_frames": -5,
+        "trigger": "z_axis_type_flythrough"
+      },
+      {
+        "id": "sub_hit_low",
+        "offset_frames": 0,
+        "trigger": "dark_title_or_polarity_cut"
+      },
+      {
+        "id": "riser_soft",
+        "offset_frames": -15,
+        "trigger": "hero_reveal"
+      },
+      {
+        "id": "spinner_tick",
+        "offset_frames": 0,
+        "trigger": "agent_thinking_start"
+      },
+      {
+        "id": "chime_confirm",
+        "offset_frames": 0,
+        "trigger": "completion_or_logo_lock"
+      }
     ]
   },
   "universal_qa_gates": [
-    {"id": "no_humans", "rule": "live_action_human_pct == 0"},
-    {"id": "no_generic_fades", "rule": "opacity_only_fade_ins == 0 and cross_dissolves == 0"},
-    {"id": "no_linear_cursor", "rule": "cursor_travel_curve == 'quadratic_bezier'"},
-    {"id": "onset_sync", "rule": "cuts_on_onset_ratio >= 0.75"},
-    {"id": "contrast", "rule": "text_contrast_ratio >= 7.0"},
-    {"id": "single_style_cohesion", "rule": "exactly_one_style_module_active == true"}
+    {
+      "id": "coss_ui_particles_default",
+      "rule": "user_provided_ui_reference == true OR (ui_components == 'coss_ui_particles' and palette_tokens == '@coss/style' and fonts == ['Inter', 'Geist Mono'])"
+    },
+    {
+      "id": "coss_ui_prebundled_for_hyperframes",
+      "rule": "if target == 'hyperframes' and user_provided_ui_reference == false: exists('assets/ui/coss-bundle.js') and exists('assets/ui/coss-bundle.css') and babel_standalone == false and remote_cdn_ui == false and hand_coded_fake_coss_html == false"
+    },
+    {
+      "id": "no_humans",
+      "rule": "live_action_human_pct == 0"
+    },
+    {
+      "id": "no_generic_fades",
+      "rule": "opacity_only_fade_ins == 0 and cross_dissolves == 0"
+    },
+    {
+      "id": "no_linear_cursor",
+      "rule": "cursor_travel_curve == 'quadratic_bezier'"
+    },
+    {
+      "id": "onset_sync",
+      "rule": "cuts_on_onset_ratio >= 0.75"
+    },
+    {
+      "id": "contrast",
+      "rule": "text_contrast_ratio >= 7.0"
+    },
+    {
+      "id": "single_style_cohesion",
+      "rule": "exactly_one_style_module_active == true"
+    }
   ]
 }

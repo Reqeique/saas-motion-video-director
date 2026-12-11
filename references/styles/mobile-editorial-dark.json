@@ -2,19 +2,35 @@
   "module_id": "mobile_editorial_dark",
   "intent": "Premium mobile-first AI assistant or visual/commerce app launch pairing luxury editorial typography with live chat-to-asset rendering.",
   "reference_benchmark": "1PprdassiY4 (Gabi: 46.1s, 13 shots, 124.5 BPM, 0.75 onset sync, 55% vertical axis)",
-  "runtime_s": [30, 50],
+  "runtime_s": [
+    30,
+    50
+  ],
   "seamless_loop_to_frame_0": false,
   "palette": {
     "dark_canvas": "#000000",
     "phone_surface": "#F7F8F7",
     "primary_accent": "#24B39A",
     "deep_accent": "#0A4332",
-    "polarity_flip_count": [2, 4]
+    "polarity_flip_count": [
+      2,
+      4
+    ]
   },
   "typography": {
-    "kinetic_title_cards_pct": [15, 25],
-    "agent_voice_serif": ["Newsreader", "Instrument Serif", "Playfair Display"],
-    "user_prompt_sans": ["Inter", "SF Pro Display"],
+    "kinetic_title_cards_pct": [
+      15,
+      25
+    ],
+    "agent_voice_serif": [
+      "Newsreader",
+      "Instrument Serif",
+      "Playfair Display"
+    ],
+    "user_prompt_sans": [
+      "Inter",
+      "SF Pro Display"
+    ],
     "dual_opacity_editorial_lines": true,
     "max_words_per_card": 6
   },
@@ -22,39 +38,133 @@
     "dimension_mode": "centered_mobile_bezel_on_dark_void",
     "phone_frame_height_pct": 84,
     "phone_radius_px": 44,
-    "macro_zoom_factor": [1.35, 1.85],
+    "macro_zoom_factor": [
+      1.35,
+      1.85
+    ],
     "inline_rendered_assets": true
   },
   "motion_physics": {
-    "static_reading_hold_pct": [30, 40],
-    "active_motion_target_pct": [28, 36],
-    "median_shot_s": [2.0, 2.8],
-    "median_burst_ms": [320, 420],
-    "peak_velocity_time_ratio": [0.42, 0.48],
-    "median_active_zoom_pct_s": [8.0, 12.0],
-    "whip_zoom_p99_pct_s": [130, 180],
-    "velocity_envelope_1080p_px_s": {"median": [50, 90], "p90": [1000, 1400], "p99_whip": [5300, 10250]},
+    "static_reading_hold_pct": [
+      30,
+      40
+    ],
+    "active_motion_target_pct": [
+      28,
+      36
+    ],
+    "median_shot_s": [
+      2.0,
+      2.8
+    ],
+    "median_burst_ms": [
+      320,
+      420
+    ],
+    "peak_velocity_time_ratio": [
+      0.42,
+      0.48
+    ],
+    "median_active_zoom_pct_s": [
+      8.0,
+      12.0
+    ],
+    "whip_zoom_p99_pct_s": [
+      130,
+      180
+    ],
+    "velocity_envelope_1080p_px_s": {
+      "median": [
+        50,
+        90
+      ],
+      "p90": [
+        1000,
+        1400
+      ],
+      "p99_whip": [
+        5300,
+        10250
+      ]
+    },
     "dominant_axis": "vertical_50_to_60_pct",
     "easing": {
       "chat_scroll": "spring(stiffness=280, damping=26, mass=0.9)",
       "whip_zoom": "cubic-bezier(0.76, 0, 0.24, 1)"
     }
   },
-  "allowed_primitives": ["P5_MOBILE_CHAT_STREAM", "P6_CONTRAST_POLARITY_SNAP", "P7_LOGO_LOCK_OUTRO", "P12_SVG_BRANCH_AND_SHIMMER"],
+  "allowed_primitives": [
+    "P5_MOBILE_CHAT_STREAM",
+    "P6_CONTRAST_POLARITY_SNAP",
+    "P7_LOGO_LOCK_OUTRO",
+    "P12_SVG_BRANCH_AND_SHIMMER"
+  ],
   "act_structure": [
-    {"act": 1, "name": "status_pill_open", "share_pct": [0, 15], "action": "Dark void -> white flash -> centered brand status pill ('Online')"},
-    {"act": 2, "name": "chat_to_asset_stream", "share_pct": [15, 65], "action": "Phone bezel macro-zoom -> user prompt -> serif AI reply -> live generated product cards"},
-    {"act": 3, "name": "architectural_synthesis", "share_pct": [65, 80], "action": "Dark break with SVG branch connector + bold parallax arrow backdrop"},
-    {"act": 4, "name": "cta_and_editorial_outro", "share_pct": [80, 100], "action": "Macro tap on 'Produce'/'Drop' CTA -> dual-opacity serif closer on #000000"}
+    {
+      "act": 1,
+      "name": "status_pill_open",
+      "share_pct": [
+        0,
+        15
+      ],
+      "action": "Dark void -> white flash -> centered brand status pill ('Online')"
+    },
+    {
+      "act": 2,
+      "name": "chat_to_asset_stream",
+      "share_pct": [
+        15,
+        65
+      ],
+      "action": "Phone bezel macro-zoom -> user prompt -> serif AI reply -> live generated product cards"
+    },
+    {
+      "act": 3,
+      "name": "architectural_synthesis",
+      "share_pct": [
+        65,
+        80
+      ],
+      "action": "Dark break with SVG branch connector + bold parallax arrow backdrop"
+    },
+    {
+      "act": 4,
+      "name": "cta_and_editorial_outro",
+      "share_pct": [
+        80,
+        100
+      ],
+      "action": "Macro tap on 'Produce'/'Drop' CTA -> dual-opacity serif closer on #000000"
+    }
   ],
   "audio": {
-    "bpm": [115, 130],
-    "rms_dbfs": [-16.0, -13.0],
+    "bpm": [
+      115,
+      130
+    ],
+    "rms_dbfs": [
+      -16.0,
+      -13.0
+    ],
     "voiceover": "optional_conversational_prompts"
   },
   "module_qa_gates": [
-    {"id": "serif_sans_pairing", "rule": "uses_editorial_serif_plus_geometric_sans == true"},
-    {"id": "vertical_axis", "rule": "vertical_motion_pct >= 45"},
-    {"id": "dark_void_canvas", "rule": "primary_backdrop == '#000000'"}
-  ]
+    {
+      "id": "serif_sans_pairing",
+      "rule": "uses_editorial_serif_plus_geometric_sans == true"
+    },
+    {
+      "id": "vertical_axis",
+      "rule": "vertical_motion_pct >= 45"
+    },
+    {
+      "id": "dark_void_canvas",
+      "rule": "primary_backdrop == '#000000'"
+    }
+  ],
+  "ui_system_inheritance": {
+    "default": "coss_ui_particles (@coss/style)",
+    "enforcement": "ABSOLUTE_HARD_REQUIREMENT unless user provides their own UI reference",
+    "rule": "Use coss ui Particles default colors, alpha borders, 0.625rem radius, and Inter/Geist Mono fonts from shared-invariants.json for all UI components. Module palette accents apply only to ambient backdrop blooms or when overridden by a user-supplied UI reference."
+  }
 }

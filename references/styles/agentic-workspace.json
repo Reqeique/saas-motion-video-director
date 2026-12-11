@@ -2,62 +2,188 @@
   "module_id": "agentic_workspace",
   "intent": "Calm, high-trust AI agent or copilot product film demonstrating realistic prompts, reasoning, and human-in-the-loop approvals.",
   "reference_benchmark": "NEkJOd-bQT4 UI segments (Apollo/EliseAI: 97.5 BPM, 0.882 onset sync, 46% vertical axis)",
-  "runtime_s": [45, 95],
+  "runtime_s": [
+    45,
+    95
+  ],
   "seamless_loop_to_frame_0": false,
   "palette": {
     "light_canvas": "#FAFAFA",
     "dark_reset_canvas": "#0D0C1D",
     "primary_accent": "#6742C9",
     "secondary_accent": "#8461F8",
-    "glow_stops": ["#C4B5FD", "#E0E7FF", "#FFFFFF"],
-    "polarity_flip_count": [2, 3]
+    "glow_stops": [
+      "#C4B5FD",
+      "#E0E7FF",
+      "#FFFFFF"
+    ],
+    "polarity_flip_count": [
+      2,
+      3
+    ]
   },
   "typography": {
-    "kinetic_title_cards_pct": [10, 20],
-    "primary_sans": ["Inter", "SF Pro Display"],
+    "kinetic_title_cards_pct": [
+      10,
+      20
+    ],
+    "primary_sans": [
+      "Inter",
+      "SF Pro Display"
+    ],
     "ui_body_min_px": 28,
     "status_shimmer": "gradient_shimmer_status ('Planning next moves')",
     "max_words_per_card": 5
   },
   "ui_treatment": {
     "dimension_mode": "clean_2d_macro_cards_with_subtle_2_5d_scale_shots",
-    "macro_zoom_factor": [1.5, 2.25],
-    "card_radius_px": [14, 20],
+    "macro_zoom_factor": [
+      1.5,
+      2.25
+    ],
+    "card_radius_px": [
+      14,
+      20
+    ],
     "completed_card_opacity": 0.42,
     "active_card_border": "1.5px solid #C4B5FD"
   },
   "motion_physics": {
-    "static_reading_hold_pct": [30, 40],
-    "active_motion_target_pct": [10, 22],
-    "median_shot_s": [3.3, 6.0],
-    "median_burst_ms": [180, 280],
-    "peak_velocity_time_ratio": [0.40, 0.48],
-    "median_active_zoom_pct_s": [6.0, 10.0],
-    "whip_zoom_p99_pct_s": [70, 110],
-    "velocity_envelope_1080p_px_s": {"median": [20, 45], "p90": [180, 320], "p99_whip": [1400, 2800]},
+    "static_reading_hold_pct": [
+      30,
+      40
+    ],
+    "active_motion_target_pct": [
+      10,
+      22
+    ],
+    "median_shot_s": [
+      3.3,
+      6.0
+    ],
+    "median_burst_ms": [
+      180,
+      280
+    ],
+    "peak_velocity_time_ratio": [
+      0.4,
+      0.48
+    ],
+    "median_active_zoom_pct_s": [
+      6.0,
+      10.0
+    ],
+    "whip_zoom_p99_pct_s": [
+      70,
+      110
+    ],
+    "velocity_envelope_1080p_px_s": {
+      "median": [
+        20,
+        45
+      ],
+      "p90": [
+        180,
+        320
+      ],
+      "p99_whip": [
+        1400,
+        2800
+      ]
+    },
     "dominant_axis": "vertical_45_to_55_pct",
     "easing": {
       "card_promote": "cubic-bezier(0.16, 1, 0.3, 1)",
       "cursor_travel": "quadratic_bezier (280-380ms)",
-      "cta_click_squash": [1.0, 0.92, 1.0]
+      "cta_click_squash": [
+        1.0,
+        0.92,
+        1.0
+      ]
     }
   },
-  "allowed_primitives": ["P2_PROMPT_MACRO_TYPE", "P3_AGENT_APPROVAL_STACK", "P4_2_5D_TILT_SHIFT_UI", "P7_LOGO_LOCK_OUTRO", "P12_SVG_BRANCH_AND_SHIMMER"],
+  "allowed_primitives": [
+    "P2_PROMPT_MACRO_TYPE",
+    "P3_AGENT_APPROVAL_STACK",
+    "P4_2_5D_TILT_SHIFT_UI",
+    "P7_LOGO_LOCK_OUTRO",
+    "P12_SVG_BRANCH_AND_SHIMMER"
+  ],
   "act_structure": [
-    {"act": 1, "name": "prompt_hook", "share_pct": [0, 15], "action": "Macro-zoomed prompt bar typing a realistic goal"},
-    {"act": 2, "name": "reasoning_and_plan", "share_pct": [15, 35], "action": "Gradient shimmer status + structured bullet reasoning"},
-    {"act": 3, "name": "approval_execution_loop", "share_pct": [35, 80], "action": "Stacked action cards + curved cursor clicking 'Allow' + full-screen checkmark wipe"},
-    {"act": 4, "name": "dark_reset_and_scale", "share_pct": [80, 90], "action": "Minimal segmented ring loader on #0D0C1D + portfolio overview"},
-    {"act": 5, "name": "tagline_lock", "share_pct": [90, 100], "action": "Clean light canvas + 3-5 word positioning statement"}
+    {
+      "act": 1,
+      "name": "prompt_hook",
+      "share_pct": [
+        0,
+        15
+      ],
+      "action": "Macro-zoomed prompt bar typing a realistic goal"
+    },
+    {
+      "act": 2,
+      "name": "reasoning_and_plan",
+      "share_pct": [
+        15,
+        35
+      ],
+      "action": "Gradient shimmer status + structured bullet reasoning"
+    },
+    {
+      "act": 3,
+      "name": "approval_execution_loop",
+      "share_pct": [
+        35,
+        80
+      ],
+      "action": "Stacked action cards + curved cursor clicking 'Allow' + full-screen checkmark wipe"
+    },
+    {
+      "act": 4,
+      "name": "dark_reset_and_scale",
+      "share_pct": [
+        80,
+        90
+      ],
+      "action": "Minimal segmented ring loader on #0D0C1D + portfolio overview"
+    },
+    {
+      "act": 5,
+      "name": "tagline_lock",
+      "share_pct": [
+        90,
+        100
+      ],
+      "action": "Clean light canvas + 3-5 word positioning statement"
+    }
   ],
   "audio": {
-    "bpm": [95, 110],
-    "rms_dbfs": [-25.0, -18.0],
+    "bpm": [
+      95,
+      110
+    ],
+    "rms_dbfs": [
+      -25.0,
+      -18.0
+    ],
     "voiceover": false
   },
   "module_qa_gates": [
-    {"id": "has_approval_click", "rule": "P3_AGENT_APPROVAL_STACK_count >= 1"},
-    {"id": "calm_zoom_ceiling", "rule": "median_active_zoom_pct_s <= 12"},
-    {"id": "readable_ui_copy", "rule": "ui_body_min_px >= 28"}
-  ]
+    {
+      "id": "has_approval_click",
+      "rule": "P3_AGENT_APPROVAL_STACK_count >= 1"
+    },
+    {
+      "id": "calm_zoom_ceiling",
+      "rule": "median_active_zoom_pct_s <= 12"
+    },
+    {
+      "id": "readable_ui_copy",
+      "rule": "ui_body_min_px >= 28"
+    }
+  ],
+  "ui_system_inheritance": {
+    "default": "coss_ui_particles (@coss/style)",
+    "enforcement": "ABSOLUTE_HARD_REQUIREMENT unless user provides their own UI reference",
+    "rule": "Use coss ui Particles default colors, alpha borders, 0.625rem radius, and Inter/Geist Mono fonts from shared-invariants.json for all UI components. Module palette accents apply only to ambient backdrop blooms or when overridden by a user-supplied UI reference."
+  }
 }
