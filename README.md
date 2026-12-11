@@ -1,14 +1,18 @@
-# saas-motion-video-director
+# saas-motion-video-director (Modular v4.0)
 
-Directive AI agent skill for directing, specifying, and generating AI SaaS product launch and UI motion-design sizzle videos (20-95s, 16:9, 30fps) calibrated with 30fps Farneback dense optical flow and Lucas-Kanade affine camera tracking—strictly excluding live-action actors.
+Modular AI agent skill for directing, specifying, and generating AI SaaS product launch and UI motion-design videos (10-95s, 16:9, 30fps) without live-action actors.
+
+Instead of forcing one monolithic style, the router selects **one self-contained style module** based on user intent and enforces it consistently end-to-end on top of universal craft invariants.
 
 ## Structure
 
-- `SKILL.md` — Core directive workflow, optical-flow physics rules, hard bans, and QA gates
-- `references/master-spec.json` — Production JSON parameter spec (`v3.1.0`) with measured optical-flow motion physics, 5 archetype presets (including `repo_authentic_monochrome`), kinetic cursor physics, optical shader refraction, genre-driven audio presets, easing curves, and anti-patterns
-- `references/scene-primitives.md` — 12 reusable 30fps scene blueprints (`P1`–`P12`) plus Surface Textures, Optical Shader Refraction, and Headless Chromium Rendering recipes
-- `references/anti-patterns.md` — Banned motion, typography, UI, lighting, and audio clichés with required replacements
-
-## Usage
-
-Install or symlink this repository into your agent's skills directory (e.g., `~/.claude/skills/saas-motion-video-director`), or import directly via your skill manager.
+- `SKILL.md` — Intent router, architecture rules, and 4-step workflow
+- `references/shared-invariants.json` — Universal laws (0% humans, onset sync >= 0.75, curved cursors, universal QA gates)
+- `references/anti-patterns.md` — Shared banned clichés and required replacements
+- `references/scene-primitives.md` — 13 reusable 30fps scene blueprints (`P1`–`P13`)
+- `references/styles/` — 5 self-contained, internally consistent style modules:
+  - `micro-interaction-loop.json` — 10-18s flat 2D macro-zoom social loop (Benji Taylor style)
+  - `enterprise-sizzle.json` — 60-95s 2.5D tilt-shift B2B sizzle (Numtera style)
+  - `agentic-workspace.json` — 45-95s calm AI agent workflow & approvals (Apollo/EliseAI style)
+  - `mobile-editorial-dark.json` — 30-50s dark phone-bezel editorial serif chat (Gabi style)
+  - `event-kinetic-teaser.json` — 20-35s bokeh gradient blur-rack & parallax cloud (Moonlake/Atlas style)

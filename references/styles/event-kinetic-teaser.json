@@ -1,0 +1,60 @@
+{
+  "module_id": "event_kinetic_teaser",
+  "intent": "Short, high-impact product/event/competition announcement driven by blur-rack typography, bokeh gradients, and 3D parallax card clouds.",
+  "reference_benchmark": "JcZYBjD4vu4 (Moonlake: 21.3s, 99.4 BPM, 1.0 onset sync) + skbgLATU97k (Atlas: 33.5s, 114.8 BPM, 1.0 onset sync)",
+  "runtime_s": [20, 35],
+  "seamless_loop_to_frame_0": false,
+  "palette": {
+    "dark_variant": {"canvas": "#000000", "bokeh_stops": ["#863A66", "#CD7E54", "#612435"]},
+    "light_warm_variant": {"canvas": "#FFFFFF", "bokeh_stops": ["#F7A75A", "#D98061", "#FFF7ED"]},
+    "polarity_flip_count": [0, 2]
+  },
+  "typography": {
+    "kinetic_title_cards_pct": [40, 60],
+    "primary_sans": ["Inter", "SF Pro Display", "Plus Jakarta Sans"],
+    "hero_stat_px": [180, 240],
+    "hero_word_px": [96, 160],
+    "max_words_per_card": 4,
+    "tracking_em": -0.04,
+    "hero_stat_gradient": "2_stop_warm_to_violet_horizontal"
+  },
+  "ui_treatment": {
+    "dimension_mode": "3d_z_depth_parallax_cards_and_glassmorphism_pills",
+    "parallax_residual_1080p_px": [0.7, 1.4],
+    "card_radius_px": [16, 24],
+    "glassmorphism_pill": "backdrop-filter: blur(24px); background: rgba(255,255,255,0.22)"
+  },
+  "motion_physics": {
+    "static_frames_max_pct": 25,
+    "active_motion_target_pct": [33, 42],
+    "median_shot_s": [1.8, 2.5],
+    "median_burst_ms": [260, 320],
+    "peak_velocity_time_ratio": 0.33,
+    "ease_in_share_pct": 0,
+    "median_active_zoom_pct_s": [13.0, 21.0],
+    "whip_zoom_p99_pct_s": [120, 280],
+    "velocity_envelope_1080p_px_s": {"median": [80, 110], "p90": [780, 1500], "p99_whip": [2200, 3100]},
+    "dominant_axis": "horizontal_65_to_80_pct",
+    "easing": {
+      "word_blur_rack": "cubic-bezier(0.16, 1, 0.3, 1) (380ms, blur 16px->0px, stagger 140ms)",
+      "card_cloud_drift": "continuous 20%/s zoom-through"
+    }
+  },
+  "allowed_primitives": ["P1_KINETIC_BLUR_RACK", "P2_PROMPT_MACRO_TYPE", "P7_LOGO_LOCK_OUTRO", "P11_Z_DEPTH_PARALLAX_CLOUD"],
+  "act_structure": [
+    {"act": 1, "name": "blur_rack_hook", "share_pct": [0, 25], "action": "Word-level focus-rack typography over drifting bokeh gradient"},
+    {"act": 2, "name": "hero_stat_or_date", "share_pct": [25, 45], "action": "Oversized gradient stat counter or blinking-caret date reveal"},
+    {"act": 3, "name": "z_depth_parallax_showcase", "share_pct": [45, 85], "action": "6-10 rounded media/UI cards sweeping past camera at staggered Z-depths"},
+    {"act": 4, "name": "logo_lock", "share_pct": [85, 100], "action": "Centered geometric mark + wordmark settle on clean solid frame"}
+  ],
+  "audio": {
+    "bpm": [98, 118],
+    "rms_dbfs": [-19.0, -14.0],
+    "voiceover": "optional_crisp_4_to_8_word_beats"
+  },
+  "module_qa_gates": [
+    {"id": "expo_out_dominant", "rule": "median_peak_pos_ratio <= 0.38"},
+    {"id": "perfect_onset_sync", "rule": "cuts_on_onset_ratio >= 0.90"},
+    {"id": "has_parallax_cloud", "rule": "P11_Z_DEPTH_PARALLAX_CLOUD_count >= 1"}
+  ]
+}

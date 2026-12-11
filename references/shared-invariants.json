@@ -1,0 +1,58 @@
+{
+  "schema_version": "4.0.0",
+  "scope": "universal_invariants_all_modules",
+  "delivery": {
+    "resolution_px": [1920, 1080],
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "safe_margin_pct": 6,
+    "color_space": "sRGB_Rec709"
+  },
+  "universal_laws": {
+    "live_action_human_pct": 0,
+    "raw_unzoomed_screen_recording": false,
+    "min_cuts_on_onset_ratio": 0.75,
+    "downbeat_lock_required": false,
+    "min_text_contrast_ratio": 7.0,
+    "cursor_mechanics": {
+      "style": "macos_black_arrow_white_stroke",
+      "size_px": 36,
+      "travel_curve": "quadratic_bezier",
+      "travel_ms": [240, 420],
+      "click_squash_scale": [1.0, 0.92, 1.0],
+      "click_squash_ms": 140
+    },
+    "forbidden_motion": [
+      "generic_opacity_only_fade_in",
+      "cross_dissolve_between_scenes",
+      "linear_cursor_travel",
+      "rubber_band_bounce_on_large_cards",
+      "simultaneous_all_at_once_element_dump"
+    ],
+    "forbidden_visuals": [
+      "live_action_humans_hands_or_desk_monitors",
+      "ai_slop_neon_brains_circuits_matrix_grids",
+      "harsh_black_drop_shadows_on_light_cards",
+      "flat_mid_grey_unstyled_backgrounds"
+    ],
+    "universal_sfx_catalog": [
+      {"id": "keystroke_soft", "offset_frames": 0, "trigger": "each_2nd_typed_char"},
+      {"id": "ui_click_crisp", "offset_frames": 0, "trigger": "cursor_click_frame"},
+      {"id": "chip_pop", "offset_frames": 0, "trigger": "badge_pill_or_icon_insert"},
+      {"id": "whoosh_filtered", "offset_frames": -4, "trigger": "whip_or_slide_transition"},
+      {"id": "whoosh_heavy", "offset_frames": -5, "trigger": "z_axis_type_flythrough"},
+      {"id": "sub_hit_low", "offset_frames": 0, "trigger": "dark_title_or_polarity_cut"},
+      {"id": "riser_soft", "offset_frames": -15, "trigger": "hero_reveal"},
+      {"id": "spinner_tick", "offset_frames": 0, "trigger": "agent_thinking_start"},
+      {"id": "chime_confirm", "offset_frames": 0, "trigger": "completion_or_logo_lock"}
+    ]
+  },
+  "universal_qa_gates": [
+    {"id": "no_humans", "rule": "live_action_human_pct == 0"},
+    {"id": "no_generic_fades", "rule": "opacity_only_fade_ins == 0 and cross_dissolves == 0"},
+    {"id": "no_linear_cursor", "rule": "cursor_travel_curve == 'quadratic_bezier'"},
+    {"id": "onset_sync", "rule": "cuts_on_onset_ratio >= 0.75"},
+    {"id": "contrast", "rule": "text_contrast_ratio >= 7.0"},
+    {"id": "single_style_cohesion", "rule": "exactly_one_style_module_active == true"}
+  ]
+}

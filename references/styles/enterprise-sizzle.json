@@ -1,0 +1,64 @@
+{
+  "module_id": "enterprise_sizzle",
+  "intent": "High-energy B2B SaaS product launch or enterprise platform sizzle reel showing chaos-to-clarity scale.",
+  "reference_benchmark": "awUYikrGsKk (Numtera: 95.3s, 25 shots, 143.6 BPM, 0.958 onset sync)",
+  "runtime_s": [60, 95],
+  "seamless_loop_to_frame_0": false,
+  "palette": {
+    "light_canvas": "#FFFFFF",
+    "dark_canvas": "#06152B",
+    "primary_accent": "#2E65F7",
+    "glow_stops": ["#1B9AF7", "#93C5FD", "#FFFFFF"],
+    "polarity_flip_count": [4, 7]
+  },
+  "typography": {
+    "kinetic_title_cards_pct": [25, 40],
+    "primary_sans": ["Inter", "SF Pro Display", "Plus Jakarta Sans"],
+    "hero_word_px": [96, 168],
+    "flythrough_word_px": [160, 260],
+    "max_words_per_card": 5,
+    "tracking_em": -0.04
+  },
+  "ui_treatment": {
+    "dimension_mode": "2_5d_perspective_tilt_shift",
+    "perspective_px": 1200,
+    "tilt_bounds_deg": {"rotate_x": [-10, 12], "rotate_y": [-18, 18], "rotate_z": [-5, 5]},
+    "tilt_shift_peripheral_blur_px": [6, 14],
+    "focal_band_height_pct": [35, 55],
+    "macro_zoom_factor": [1.35, 2.0]
+  },
+  "motion_physics": {
+    "static_frames_max_pct": 18,
+    "active_motion_target_pct": [33, 45],
+    "median_shot_s": [2.2, 3.6],
+    "median_burst_ms": [300, 420],
+    "peak_velocity_time_ratio": [0.33, 0.45],
+    "median_active_zoom_pct_s": [13.0, 20.0],
+    "whip_zoom_p99_pct_s": [200, 310],
+    "velocity_envelope_1080p_px_s": {"median": [100, 160], "p90": [1000, 1400], "p99_whip": [4500, 5600]},
+    "dominant_axis": "horizontal_65_to_75_pct",
+    "easing": {
+      "panel_enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "whip_transition": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "chip_spring": {"stiffness": 320, "damping": 24, "mass": 0.9}
+    }
+  },
+  "allowed_primitives": ["P1_KINETIC_BLUR_RACK", "P4_2_5D_TILT_SHIFT_UI", "P6_CONTRAST_POLARITY_SNAP", "P7_LOGO_LOCK_OUTRO", "P8_Z_AXIS_TYPE_FLYTHROUGH", "P9_3D_CARD_EDGE_FLIP", "P10_SPLIT_POLARITY_PIPELINE"],
+  "act_structure": [
+    {"act": 1, "name": "hook", "share_pct": [0, 15], "action": "Blinking caret + bold kinetic problem burst + Z-axis type fly-through"},
+    {"act": 2, "name": "command_center_reveal", "share_pct": [15, 30], "action": "2.5D tilted hero UI plane over radial blue bloom"},
+    {"act": 3, "name": "workflow_automation_loop", "share_pct": [30, 75], "action": "Split light/dark pipeline + 3D card edge flips + progress bars"},
+    {"act": 4, "name": "contrast_synthesis", "share_pct": [75, 90], "action": "Hard polarity contrast statements ('They close tickets' -> 'Auto-resolved')"},
+    {"act": 5, "name": "brand_lock", "share_pct": [90, 100], "action": "Centered icon + wordmark + clean dark snap"}
+  ],
+  "audio": {
+    "bpm": [130, 145],
+    "rms_dbfs": [-16.0, -12.0],
+    "voiceover": false
+  },
+  "module_qa_gates": [
+    {"id": "polarity_flips", "rule": "polarity_flip_count >= 4"},
+    {"id": "has_2_5d_hero", "rule": "P4_or_P9_count >= 2"},
+    {"id": "word_cap", "rule": "max_words_per_kinetic_card <= 5"}
+  ]
+}
