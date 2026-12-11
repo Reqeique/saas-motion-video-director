@@ -21,6 +21,11 @@ Every banned pattern below breaks the high-craft AI SaaS sizzle aesthetic. Repla
 
 ## UI and Framing
 
+- **Dead black frame 0 (`0.00s` blank void)**: Kills instant autoplay retention. Frame 0 must already display the opening hero UI or kinetic typography in motion.
+- **Tiny floating cards (`< 45%` viewport width) stranded in 70% empty white/black void**: Looks like an unframed CSS sandbox. Scale focal coss ui Particles to occupy 55%-85% of the 1920x1080 viewport (with `>= 28px-42px` effective UI text).
+- **Overlapping un-unmounted scenes or semi-transparent overlays colliding with card text**: Instantly looks broken. Strictly isolate every scene in `position: absolute; inset: 0; overflow: hidden` and hard-unmount Shot `N` at the exact cut frame of Shot `N+1`.
+- **Static camera slideshows (`> 50%` static frames with sluggish `0.8s` micro-nudges)**: Feels like PowerPoint. Wrap every scene in `#camera-rig` with continuous drift and real 6-10f whip transitions (`expo.in` -> `expo.out` + transient blur) hitting `>= 1,500-2,500+ px/s`.
+- **Two raw blurry CSS `radial-gradient` circles on `#000000`**: Screams LLM-generated CSS slop. Use crisp `@coss/style` architectural surfaces, subtle grain, or tightly art-directed ambient washes.
 - **Hand-coding fake HTML/CSS UI lookalikes or using Babel Standalone / remote CDNs in HyperFrames**: Fails deterministic frame-0 rendering in headless Chrome and breaks coss ui fidelity. Always pre-bundle real `@coss/style` React components and local fonts via `ui-src/` Vite build into `assets/ui/coss-bundle.js` and `assets/ui/coss-bundle.css` (see `references/coss-ui-hyperframes-pipeline.md`).
 - **Inventing ad-hoc UI styling, custom palettes, or non-coss fonts when the user did not supply a UI reference**: Strictly forbidden. Default to **coss ui Particles** (`@coss/style`, https://coss.com/ui/particles) using its exact default neutral/semantic tokens, translucent alpha borders (`--border`, `--input`), `0.625rem` radius, and `Inter` + `Geist Mono` fonts.
 - **Raw unzoomed 100% screen recordings**: Tiny unreadable text and noisy chrome. Rebuild simplified vector UI and macro-zoom `1.35x-2.25x` into the active component.

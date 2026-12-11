@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.2.0",
+  "schema_version": "5.0.0",
   "scope": "universal_invariants_all_modules",
   "delivery": {
     "resolution_px": [
@@ -142,7 +142,12 @@
       "ai_slop_neon_brains_circuits_matrix_grids",
       "harsh_black_drop_shadows_on_light_cards",
       "flat_mid_grey_unstyled_backgrounds",
-      "babel_standalone_or_hand_coded_fake_coss_html"
+      "babel_standalone_or_hand_coded_fake_coss_html",
+      "dead_black_frame_0",
+      "tiny_card_under_45pct_width_in_empty_void",
+      "overlapping_scenes_or_text_on_text_collisions",
+      "dual_blurry_css_radial_circles_on_black",
+      "full_zoomed_out_sidebar_kpi_chart_table_dashboard"
     ],
     "universal_sfx_catalog": [
       {
@@ -224,6 +229,45 @@
     {
       "id": "single_style_cohesion",
       "rule": "exactly_one_style_module_active == true"
+    },
+    {
+      "id": "non_black_frame_0",
+      "rule": "frame_0_is_dead_black == false"
+    },
+    {
+      "id": "macro_viewport_occupancy",
+      "rule": "focal_ui_width_pct >= 55 and effective_ui_body_px >= 28"
+    },
+    {
+      "id": "zero_layer_collisions",
+      "rule": "previous_scene_unmounted_on_cut == true and overlay_text_collisions == 0"
+    },
+    {
+      "id": "render_audit_passed",
+      "rule": "if mp4_rendered: audit_render_py_status == 'PASS' and audit_sheet_visually_verified == true"
     }
-  ]
+  ],
+  "studio_craft_laws": {
+    "guide": "references/studio-craft-and-camera-rig.md",
+    "audit_script": "scripts/audit_render.py",
+    "frame_0_non_black": true,
+    "focal_ui_viewport_width_pct": [
+      55,
+      85
+    ],
+    "effective_ui_body_min_px_1080p": 28,
+    "strict_scene_unmount_on_cut": true,
+    "zero_text_or_overlay_collisions": true,
+    "mobile_notch_safe_top_px": 64,
+    "mandatory_camera_rig_wrapper": "#camera-rig",
+    "max_dead_static_hold_s": 0.6,
+    "whip_transition_frames": [
+      6,
+      10
+    ],
+    "whip_peak_blur_px": [
+      12,
+      24
+    ]
+  }
 }

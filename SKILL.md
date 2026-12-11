@@ -1,30 +1,42 @@
 ---
 name: saas-motion-video-director
-description: Modular AI SaaS product launch and UI motion-design video director. Enforces coss ui Particles (@coss/style default colors, alpha borders, and Inter/Geist Mono fonts) via a mandatory local Vite pre-bundle pipeline for HyperFrames unless the user provides their own UI reference, and routes user intent to one self-contained style module (micro-interaction loop, enterprise 2.5D sizzle, agentic workspace demo, mobile editorial dark, or event kinetic teaser) while enforcing universal motion physics, onset-synced pacing, and anti-pattern bans without live-action actors. Use when creating, planning, storyboarding, scripting, or coding an AI SaaS launch video, X/Twitter product teaser, UI motion graphic ad, or Remotion/HyperFrames/After Effects brief.
+description: Modular AI SaaS product launch and UI motion-design video director. Enforces coss ui Particles (@coss/style default colors, alpha borders, and Inter/Geist Mono fonts) via a mandatory local Vite pre-bundle pipeline for HyperFrames unless the user provides their own UI reference, enforces studio framing/camera-rig motion physics and a mandatory render audit loop (scripts/audit_render.py), and routes user intent to one self-contained style module (micro-interaction loop, enterprise 2.5D sizzle, agentic workspace demo, mobile editorial dark, or event kinetic teaser) without live-action actors. Use when creating, planning, storyboarding, scripting, or coding an AI SaaS launch video, X/Twitter product teaser, UI motion graphic ad, or Remotion/HyperFrames/After Effects brief.
 ---
 
-# SaaS Motion Video Director (Modular v4.2)
+# SaaS Motion Video Director (Modular v5.0)
 
-Direct and engineer cohesive AI SaaS product videos by routing user intent to **one self-contained style module** and enforcing it consistently from frame 0 to the final frame, layered on top of universal craft invariants and the mandatory **coss ui Particles** build pipeline.
+Direct and engineer studio-grade AI SaaS product videos by routing user intent to **one self-contained style module** and enforcing it consistently from frame 0 to the final frame, layered on top of universal motion/framing craft laws, the mandatory **coss ui Particles** build pipeline, and an automated **render-inspect-fix audit loop**.
 
-## Hard Requirement: Default UI System & Build Enforcement (coss ui Particles)
+## Hard Requirements (Non-Negotiable Across Every Video)
 
-Unless the user explicitly brings their own UI reference (screenshots, Figma file, brand kit, custom design tokens, or a named component library), **every UI surface and component MUST use real coss ui Particles (`https://coss.com/ui/particles`, `@coss/style` on Base UI + Tailwind CSS v4) with its exact default design tokens**:
+1. **Default UI System & Build Enforcement (coss ui Particles)**
 
-- **Default Fonts**: `Inter` for `--font-sans` and `--font-heading` (paired with `font-semibold` or `font-bold`), and `Geist Mono` for `--font-mono`.
-- **Default Colors & Polarity**: Exact `@coss/style` neutral light (`:root`: `--background: white`, `--foreground: neutral-800`, `--secondary/--muted/--accent: black/4%`, `--border: black/8%`, `--input: black/10%`) and dark (`.dark`: `--background: color-mix(neutral-950 95%, white)`, `--foreground: neutral-100`, `--secondary/--muted/--accent: white/4%`, `--border: white/6%`, `--input: white/8%`), plus semantic tokens (`--destructive`, `--info`, `--success`, `--warning`).
-- **Default Shape & Depth**: `--radius: 0.625rem` (`10px`) with coss ui's signature translucent alpha borders mixed with subtle bottom shadows.
-- **Agent Enforcement Contract (HyperFrames / HTML / Code)**: You are **strictly forbidden** from hand-coding fake HTML/CSS lookalike UI cards, using Babel Standalone, or loading remote CDNs to approximate coss ui. When building a HyperFrames composition, you **MUST** read and execute `references/coss-ui-hyperframes-pipeline.md`: scaffold `ui-src/` with Vite + React + Tailwind v4, run `npx shadcn@latest init @coss/style`, mount real React coss ui components, build deterministic local `assets/ui/coss-bundle.js` and `assets/ui/coss-bundle.css`, and import them into the HyperFrames `index.html`.
-- **Precedence Rule**: Style modules control **camera rig, motion physics, act structure, polarity rhythm, framing, and pacing**. They do **not** replace coss ui Particles' default UI colors, borders, or fonts unless the user supplies their own UI reference.
+   Unless the user explicitly brings their own UI reference (screenshots, Figma file, brand kit, custom design tokens, or a named component library), **every UI surface and component MUST use real coss ui Particles (`https://coss.com/ui/particles`, `@coss/style` on Base UI + Tailwind CSS v4) with its exact default design tokens** (`Inter` for `--font-sans`/`--font-heading`, `Geist Mono` for `--font-mono`, `--radius: 0.625rem`, translucent alpha borders `--border`/`--input`, and official light/dark neutral + semantic palette).
+
+   - **Agent Enforcement Contract (HyperFrames / HTML / Code)**: You are **strictly forbidden** from hand-coding fake HTML/CSS lookalike UI cards, using Babel Standalone, or loading remote CDNs to approximate coss ui. When building a HyperFrames composition, you **MUST** read and execute `references/coss-ui-hyperframes-pipeline.md`: scaffold `ui-src/` with Vite + React + Tailwind v4, run `npx shadcn@latest init @coss/style`, mount real React coss ui components, build deterministic local `assets/ui/coss-bundle.js` and `assets/ui/coss-bundle.css`, and import them into `index.html`.
+   - **Precedence Rule**: Style modules control **camera rig, motion physics, act structure, polarity rhythm, framing, and pacing**. They do **not** replace coss ui Particles' default UI colors, borders, or fonts unless the user supplies their own UI reference.
+
+2. **Studio Framing, Camera Rig & Layer Hygiene (`references/studio-craft-and-camera-rig.md`)**
+
+   - **Zero Dead Black Frame 0**: Frame 0 (`0.00s`) must never be a blank black screen. Start immediately on an active visual frame.
+   - **55%-85% Macro Viewport Occupancy**: Focal UI surfaces must fill 55%-85% of the 1920x1080 viewport width (or bleed off edges at `3.5x-6x` macro zoom) with `>= 28px-42px` effective UI text height. Never float tiny cards in 70% empty voids and never render zoomed-out full-page dashboards (`sidebar + KPIs + chart + 6-col table`) at `1.0x`.
+   - **Strict Scene Isolation**: Every scene lives in its own `position: absolute; inset: 0; overflow: hidden` container and hard-unmounts (`display: none` / `visibility: hidden`) on cut frame `F`. Zero overlapping headlines, zero text-on-text collisions, and zero mobile notch clipping.
+   - **Continuous Camera Rig**: Wrap scenes in `#camera-rig` with continuous drift (`scale` / pan / 2.5D orbit) and real 6-10f whip transitions (`expo.in` -> `expo.out` + transient motion blur) hitting `>= 1,500-2,500+ px/s`. Never ship 55%-95% static slideshows.
+
+3. **Mandatory Render-Inspect-Fix Loop (`scripts/audit_render.py`)**
+
+   Whenever you render an `.mp4`, you **MUST** run `python3 scripts/audit_render.py <output.mp4> --module <module_id>`, verify automated `PASS` on Frame 0, `static_pct`, `active_pct`, and `p99_px_s`, and **visually inspect `audit_sheet.jpg`** for layout collisions, tiny cards, or cheap CSS blobs. Fix and re-render until all checks pass before delivering.
 
 ## Architecture
 
 1. **Universal Layer (Always Active)**
 
-   - `references/shared-invariants.json`: Non-negotiable laws that apply across every style (mandatory coss ui Particles default + HyperFrames pre-bundle gates, 0% live-action humans, onset-synced cuts `>= 0.75`, rebuilt UI, curved cursors, zero opacity-only fades).
+   - `references/shared-invariants.json`: Non-negotiable laws and machine-checkable QA gates across every style.
+   - `references/studio-craft-and-camera-rig.md`: Mandatory framing occupancy, camera-rig motion physics, layer unmount hygiene, art direction, and render audit protocol.
    - `references/coss-ui-hyperframes-pipeline.md`: Mandatory deterministic Vite pre-bundle workflow (`ui-src/` -> `assets/ui/coss-bundle.js` + `coss-bundle.css`) for HyperFrames headless Chrome rendering.
    - `references/anti-patterns.md`: Banned cliches and required replacements.
    - `references/scene-primitives.md`: 12 modular 30fps scene blueprints (`P1`-`P9`, `P11`-`P13`).
+   - `scripts/audit_render.py`: Automated optical-flow + frame-0 + 24-frame contact sheet verifier.
 
 2. **Style Modules (Select Exactly One Per Video)**
 
@@ -34,14 +46,15 @@ Unless the user explicitly brings their own UI reference (screenshots, Figma fil
    - `references/styles/enterprise-sizzle.json`: **60-95s B2B Launch Sizzle** (Numtera style: 2.5D tilt-shift planes, 4-7 light/dark polarity flips, Z-axis type fly-throughs, 3D card edge flips).
    - `references/styles/agentic-workspace.json`: **45-95s AI Agent / Copilot Demo** (Apollo/EliseAI style: calm reading beats, macro prompt bar, approval card stacks with cursor clicks, gradient shimmer status, checkmark confirm wipes).
    - `references/styles/mobile-editorial-dark.json`: **30-50s Mobile AI / Consumer Launch** (Gabi style: dark canvas, centered phone bezel, editorial chat stream, vertical whip scrolls, SVG branch diagrams).
-   - `references/styles/event-kinetic-teaser.json`: **20-35s Launch / Competition Teaser** (Moonlake/Atlas style: bokeh gradient backdrops, word blur-rack typography, hero stat counters, 3D Z-depth parallax card clouds).
+   - `references/styles/event-kinetic-teaser.json`: **20-35s Launch / Competition Teaser** (Moonlake/Atlas style: ambient gradient washes, word blur-rack typography, hero stat counters, 3D Z-depth parallax card clouds).
 
 ## Execution Workflow
 
-### Step 1: Check UI Reference & Lock UI System
+### Step 1: Lock UI System & Load Core Craft Rules
 
-- If the user did **not** provide a UI reference, lock UI components, colors, borders, radius, and fonts to **coss ui Particles (`@coss/style`)** per `references/shared-invariants.json`. If writing HyperFrames/HTML code, immediately load `references/coss-ui-hyperframes-pipeline.md`.
-- If the user **did** provide a UI reference, extract and lock to their supplied UI tokens while still enforcing all universal motion/audio invariants.
+- Read `references/shared-invariants.json` and `references/studio-craft-and-camera-rig.md`.
+- If the user did **not** provide a UI reference, lock UI components, colors, borders, radius, and fonts to **coss ui Particles (`@coss/style`)**. If coding for HyperFrames, immediately load `references/coss-ui-hyperframes-pipeline.md`.
+- If the user **did** provide a UI reference, lock to their supplied UI tokens while enforcing all universal motion, framing, and audit invariants.
 
 ### Step 2: Route User Intent to One Style Module
 
@@ -53,18 +66,19 @@ Match the user's goal, runtime, and platform to one module:
 - Mobile-first AI app or visual/commerce assistant (`30-50s`) -> `mobile-editorial-dark.json`
 - High-energy announcement, event, hackathon, or short teaser (`20-35s`) -> `event-kinetic-teaser.json`
 
-State the selected module and active UI system (`coss ui Particles default` or `user UI reference`) upfront and load the module JSON before writing a single shot.
+State the selected module and active UI system upfront and load the module JSON before writing a single shot.
 
 ### Step 3: Build the Module-Consistent Spec (and Pre-Bundled UI if Coding)
 
 - Follow the selected module's exact **act structure**, **allowed primitives**, **camera/UI dimension mode**, **optical-flow velocity/zoom envelope**, and **audio mix targets**.
 - When coding for HyperFrames without a custom user UI reference, execute `references/coss-ui-hyperframes-pipeline.md` (`ui-src/` Vite build -> `assets/ui/coss-bundle.js` + `assets/ui/coss-bundle.css`) and verify both files exist on disk before assembling `index.html`.
-- Apply `references/shared-invariants.json` and `references/anti-patterns.md` globally (coss ui Particles default, zero live-action humans, zero opacity-only fade-ins, zero cross-dissolves, zero linear cursors, zero AI-slop motifs, `cuts_on_onset_ratio >= 0.75`).
+- Apply `references/studio-craft-and-camera-rig.md` and `references/anti-patterns.md` globally (non-black frame 0, 55%-85% focal occupancy, strict scene unmount on cuts, continuous `#camera-rig` motion, real 6-10f whip transitions, zero live-action humans, `cuts_on_onset_ratio >= 0.75`).
 
-### Step 4: Output Frame-Exact Production JSON (and Verified Code if Requested)
+### Step 4: Output Frame-Exact Production JSON (or Rendered Video)
 
 For every shot, output: `shot_id`, `start_s`, `end_s`, `frame_range` (30fps), `primitive_id`, `ui_system`, `polarity`, `camera_transform`, `easing`, `ui_events[]`, and `sfx_cues[]`.
 
-### Step 5: Verify Both Universal and Module QA Gates
+### Step 5: Run Mandatory Audit & Verify All QA Gates
 
-Pass every gate in `references/shared-invariants.json` (including `coss_ui_particles_default` and `coss_ui_prebundled_for_hyperframes`) **plus** every `module_qa_gates` item in the chosen `references/styles/<module>.json` before delivering.
+- If an `.mp4` was rendered, run `python3 scripts/audit_render.py <output.mp4> --module <module_id>` and visually inspect `audit_sheet.jpg`. Fix any failures and re-render before delivery.
+- Pass every gate in `references/shared-invariants.json` **plus** every `module_qa_gates` item in the chosen `references/styles/<module>.json`.
