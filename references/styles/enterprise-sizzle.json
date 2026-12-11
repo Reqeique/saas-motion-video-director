@@ -129,8 +129,7 @@
     "P6_CONTRAST_POLARITY_SNAP",
     "P7_LOGO_LOCK_OUTRO",
     "P8_Z_AXIS_TYPE_FLYTHROUGH",
-    "P9_3D_CARD_EDGE_FLIP",
-    "P10_SPLIT_POLARITY_PIPELINE"
+    "P9_3D_CARD_EDGE_FLIP"
   ],
   "act_structure": [
     {
@@ -158,7 +157,7 @@
         30,
         75
       ],
-      "action": "Split light/dark pipeline + 3D card edge flips + progress bars"
+      "action": "3D card edge flips + 2.5D UI state progressions + live progress bars"
     },
     {
       "act": 4,

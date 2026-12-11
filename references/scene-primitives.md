@@ -1,6 +1,6 @@
 # Scene Primitives Library (30fps)
 
-Use these 13 modular scene blueprints (verified via optical-flow and peak-frame inspection) as allowed by your active style module.
+Use these 12 modular scene blueprints (verified via optical-flow and peak-frame inspection) to assemble any 20-95s AI SaaS motion video.
 
 ## P1_KINETIC_BLUR_RACK
 
@@ -54,6 +54,7 @@ Use these 13 modular scene blueprints (verified via optical-flow and peak-frame 
 ## P8_Z_AXIS_TYPE_FLYTHROUGH
 
 - **Duration**: 0.6-1.2s (18-36 frames)
+- **Use**: High-velocity bridge between kinetic text and UI canvas (Numtera pattern, `~5000 px/s`).
 - **Layer Stack**: Bold geometric sans word (`160px+`) scaling aggressively through the camera plane (`scale: 1.0 -> 8.5`, `blur: 0 -> 18px`) with next scene emerging through the letterform counter.
 - **Motion**: `cubic-bezier(0.76, 0, 0.24, 1)` peaking at `t=0.45`.
 - **SFX**: `whoosh_heavy` starting 5 frames before peak.
@@ -61,20 +62,15 @@ Use these 13 modular scene blueprints (verified via optical-flow and peak-frame 
 ## P9_3D_CARD_EDGE_FLIP
 
 - **Duration**: 1.0-1.6s (30-48 frames)
+- **Use**: Swapping between two product views over a radial glow backdrop (`~4500 px/s`).
 - **Layer Stack**: Floating UI card rotating around Y-axis (`rotateY: 0deg -> 90deg -> 180deg`) over soft gradient sky/glow. Swap front/back UI face cleanly at `90deg` edge-on frame.
 - **Motion**: Whip ease-in-out (`360ms` flip) + subtle settle drift.
 - **SFX**: `whoosh_short` synced to `90deg` edge frame.
 
-## P10_SPLIT_POLARITY_PIPELINE
-
-- **Duration**: 2.2-4.0s (66-120 frames)
-- **Layer Stack**: Left panel light-mode input list (`#F8FAFC`), right panel dark-mode AI execution checklist (`#06152B`) with animated checkmarks and a glowing accent directional arrow bridging the split seam.
-- **Motion**: Seam wipes horizontally (`320ms`), right-side checklist items stagger in every `4f` (`133ms`).
-- **SFX**: `whoosh_filtered` on split; `chip_pop` on each checkmark.
-
 ## P11_Z_DEPTH_PARALLAX_CLOUD
 
 - **Duration**: 2.5-5.0s (75-150 frames)
+- **Use**: Demonstrating scale, ecosystem variety, or multi-output generation (Moonlake `t=12.5s` pattern).
 - **Layer Stack**: Pure `#000000` canvas + 6-10 rounded media/UI cards placed at staggered Z-depths (`scale: 0.45x` to `1.15x`), sweeping horizontally/diagonally at differential speeds (`parallax residual ~1.4px` at 1080p).
 - **Motion**: Continuous `20%/s` zoom-through + horizontal drift (`2600-3100 px/s` foreground cards).
 - **SFX**: `riser_soft` + rapid subtle `chip_pop` ticks.
@@ -82,7 +78,12 @@ Use these 13 modular scene blueprints (verified via optical-flow and peak-frame 
 ## P12_SVG_BRANCH_AND_SHIMMER
 
 - **Duration**: 1.5-3.2s (45-96 frames)
-- **Variants**: Gradient shimmer status (`"Planning next moves"`), `1.5px` SVG tree connector (`stroke-dashoffset`), full-screen radial checkmark confirm wipe, or thin `1.5px` segmented ring loader on `#0D0C1D`.
+- **Use**: Agent reasoning states, completion wipes, and conceptual architecture (Apollo + Gabi patterns).
+- **Variants**:
+  - **Gradient Shimmer Status**: Centered phrase (`"Planning next moves"`) with horizontal 2-stop gradient sweep (`1400ms`).
+  - **SVG Tree Connector**: `1.5px` accent stroke drawing symmetrically (`stroke-dashoffset`) under product name to branch into sub-agents.
+  - **Full-Screen Checkmark Confirm**: Soft radial accent wash + crisp animated vector checkmark stroke (`280ms`).
+  - **Minimal Ring Loader**: Thin `1.5px` segmented white ring spinning on `#0D0C1D` dark reset beat.
 - **SFX**: `spinner_tick` or `chime_confirm`.
 
 ## P13_LIVE_WIREFRAME_MANIPULATION

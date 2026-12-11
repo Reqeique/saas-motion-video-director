@@ -24,14 +24,14 @@ Unless the user explicitly brings their own UI reference (screenshots, Figma fil
    - `references/shared-invariants.json`: Non-negotiable laws that apply across every style (mandatory coss ui Particles default + HyperFrames pre-bundle gates, 0% live-action humans, onset-synced cuts `>= 0.75`, rebuilt UI, curved cursors, zero opacity-only fades).
    - `references/coss-ui-hyperframes-pipeline.md`: Mandatory deterministic Vite pre-bundle workflow (`ui-src/` -> `assets/ui/coss-bundle.js` + `coss-bundle.css`) for HyperFrames headless Chrome rendering.
    - `references/anti-patterns.md`: Banned cliches and required replacements.
-   - `references/scene-primitives.md`: 13 modular 30fps scene blueprints (`P1`-`P13`).
+   - `references/scene-primitives.md`: 12 modular 30fps scene blueprints (`P1`-`P9`, `P11`-`P13`).
 
 2. **Style Modules (Select Exactly One Per Video)**
 
    Never mix conflicting style modules in the same video unless the user explicitly asks for a hybrid. Load the single matching module from `references/styles/` and obey its camera physics, pacing, audio targets, allowed primitives, and QA gates throughout:
 
    - `references/styles/micro-interaction-loop.json`: **10-18s X/Social Feature Loop** (Benji Taylor style: flat 2D, `3.5x-6x` macro-zoom, skeleton wireframe abstraction, 0% kinetic title cards, expo-in -> expo-out whip handoffs, frame-0 seamless loop).
-   - `references/styles/enterprise-sizzle.json`: **60-95s B2B Launch Sizzle** (Numtera style: 2.5D tilt-shift planes, 4-7 light/dark polarity flips, Z-axis type fly-throughs, 3D card edge flips, split-screen pipeline).
+   - `references/styles/enterprise-sizzle.json`: **60-95s B2B Launch Sizzle** (Numtera style: 2.5D tilt-shift planes, 4-7 light/dark polarity flips, Z-axis type fly-throughs, 3D card edge flips).
    - `references/styles/agentic-workspace.json`: **45-95s AI Agent / Copilot Demo** (Apollo/EliseAI style: calm reading beats, macro prompt bar, approval card stacks with cursor clicks, gradient shimmer status, checkmark confirm wipes).
    - `references/styles/mobile-editorial-dark.json`: **30-50s Mobile AI / Consumer Launch** (Gabi style: dark canvas, centered phone bezel, editorial chat stream, vertical whip scrolls, SVG branch diagrams).
    - `references/styles/event-kinetic-teaser.json`: **20-35s Launch / Competition Teaser** (Moonlake/Atlas style: bokeh gradient backdrops, word blur-rack typography, hero stat counters, 3D Z-depth parallax card clouds).
