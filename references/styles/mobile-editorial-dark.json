@@ -1,5 +1,6 @@
 {
   "module_id": "mobile_editorial_dark",
+  "capability_matrix_ref": "references/capability-matrix.json",
   "intent": "Premium mobile-first AI assistant or visual/commerce app launch pairing luxury editorial typography with live chat-to-asset rendering.",
   "reference_benchmark": "1PprdassiY4 (Gabi: 46.1s, 13 shots, 124.5 BPM, 0.75 onset sync, 55% vertical axis)",
   "runtime_s": [

@@ -1,5 +1,6 @@
 {
   "module_id": "enterprise_sizzle",
+  "capability_matrix_ref": "references/capability-matrix.json",
   "intent": "High-energy B2B SaaS product launch or enterprise platform sizzle reel showing chaos-to-clarity scale.",
   "reference_benchmark": "awUYikrGsKk (Numtera: 95.3s, 25 shots, 143.6 BPM, 0.958 onset sync)",
   "runtime_s": [

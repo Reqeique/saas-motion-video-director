@@ -1,5 +1,6 @@
 {
   "module_id": "event_kinetic_teaser",
+  "capability_matrix_ref": "references/capability-matrix.json",
   "intent": "Short, high-impact product/event/competition announcement driven by blur-rack typography, bokeh gradients, and 3D parallax card clouds.",
   "reference_benchmark": "JcZYBjD4vu4 (Moonlake: 21.3s, 99.4 BPM, 1.0 onset sync) + skbgLATU97k (Atlas: 33.5s, 114.8 BPM, 1.0 onset sync)",
   "runtime_s": [

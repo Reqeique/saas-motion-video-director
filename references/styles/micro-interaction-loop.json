@@ -1,163 +1,146 @@
 {
   "module_id": "micro_interaction_loop",
-  "intent": "Ultra-short social/X feature teaser or dev/design tool micro-demo built for seamless infinite autoplay.",
-  "reference_benchmark": "benjitaylor-2036497249589739870.mp4 (13.13s, 8 shots, 147.7 BPM, 0.857 onset sync)",
-  "runtime_s": [
-    10,
-    18
-  ],
-  "seamless_loop_to_frame_0": true,
-  "palette": {
-    "canvas": "#FFFFFF",
-    "floating_chrome": "#141414",
-    "skeleton_fill": "#E5E7EB",
-    "selection_accent": "#3B82F6",
-    "ambient_hint_wash": "soft_blurred_bottom_edge_gradient_on_toolbar_only"
+  "admitted_spec_ref": "references/admitted-spec-v3.1.0.md",
+  "capability_matrix_ref": "references/capability-matrix.json",
+  "capability_assignment_note": "Capability values (kinetic_title_cards, tilt_2_5d) are assigned exclusively in references/capability-matrix.json; this preset assigns none.",
+  "intent": "Single-interaction seamless-loop teaser.",
+  "reference_benchmark": "benjitaylor-2036497249589739870.mp4 (13.13s observed; 8 shots, 1.62s median, 4 acts, 147.7 BPM, 0.857 cuts-on-onset, -37 dBFS RMS — all definition-mismatched and advisory until re-baselined per references/admitted-spec-v3.1.0.md)",
+  "runtime_s": {
+    "range": [10, 18],
+    "provenance": "extrapolated",
+    "observed_reference_s": 13.13
   },
-  "typography": {
-    "kinetic_title_cards_pct": 0,
-    "ui_labels_only": true,
-    "primary_sans": [
-      "Inter",
-      "SF Pro Display"
-    ],
-    "micro_labels": [
-      "dimension_badges_WxH",
-      "suggested_action_pills",
-      "dark_popover_menu_items"
-    ]
+  "projection": {
+    "mode": "orthographic_no_perspective_foreshortening",
+    "derived_from": "references/capability-matrix.json (tilt_2_5d: forbidden)",
+    "precedence": "Matrix is the single source for tilt_2_5d prohibition and governs in any conflict; changing the flag requires revisiting this projection rule in the same change."
   },
-  "ui_treatment": {
-    "dimension_mode": "flat_orthographic_2d",
-    "tilt_2_5d_deg": 0,
-    "skeleton_wireframe_abstraction": true,
-    "macro_zoom_factor": [
-      3.5,
-      6.0
-    ],
-    "signature_elements": [
-      "floating_dark_pill_toolbar",
-      "live_resize_handles",
-      "curved_svg_bezier_move_tether",
-      "dark_command_popover"
-    ]
-  },
-  "motion_physics": {
-    "static_frames_max_pct": 10,
-    "active_motion_target_pct": [
-      50,
-      70
-    ],
-    "median_shot_s": [
-      1.1,
-      2.0
-    ],
-    "median_active_zoom_pct_s": [
-      20.0,
-      30.0
-    ],
-    "whip_zoom_p99_pct_s": [
-      220,
-      320
-    ],
-    "velocity_envelope_1080p_px_s": {
-      "median": [
-        250,
-        380
-      ],
-      "p90": [
-        1500,
-        2200
-      ],
-      "p99_whip": [
-        6500,
-        17600
-      ]
+  "skeleton_wireframe_abstraction": {
+    "conditional": true,
+    "confound_rationale": "Reference product itself appears to be a layout/wireframe tool; never silently promoted to a universal rule.",
+    "trigger": "Core object is spatial layout/canvas/components AND shot subject is placement/resize/structure, not content/brand/data.",
+    "neutral_bar_contrast_ratio": {
+      "range": [1.2, 1.4],
+      "provenance": "extrapolated",
+      "observed": "#E5E7EB on white about 1.24 to 1",
+      "dark_background_neutrals": "untested [extrapolated]"
     },
-    "dominant_axis": "horizontal_75_to_80_pct",
-    "easing_handoff": {
-      "whip_exit": "cubic-bezier(0.7, 0, 0.95, 0.2) (peak_pos_ratio 0.90-0.96)",
-      "whip_arrival": "cubic-bezier(0.12, 1, 0.22, 1) (peak_pos_ratio 0.06-0.20)",
-      "in_place_morph": "spring(stiffness=340, damping=26, mass=0.85)"
+    "min_text_contrast_ratio": {
+      "value": 4.5,
+      "provenance": "guardrail"
     },
-    "allowed_flash_bridge_frames": [
-      4,
-      6
-    ]
+    "min_handles_components_contrast_ratio": {
+      "value": 3.0,
+      "provenance": "guardrail"
+    },
+    "brand_color_scope": "active_element_and_cursor_only",
+    "precedence": "Real-content mockup rules take precedence when content is proof/brand/data; wireframe only for structure shots with reveal to real content at payoff if content is the value; no fake text."
+  },
+  "macro_shots": {
+    "scale_range_vs_establishing": [3.5, 6.0],
+    "provenance": "observed_definition_mismatched_advisory_until_rebaselined",
+    "scope": "designated_macro_shots_only_not_every_shot",
+    "remeasurement_definition": "s_macro / s_establishing with s the camera scale relative to the full-frame 1x establishing composition (designated in EDL or widest shot in loop)"
+  },
+  "subject_anchor": {
+    "default_local_normalized": [0.5, 0.5],
+    "override": "Shot spec may declare another normalized point, recorded per shot; computed analytically for authored video and tracked for reference analysis."
+  },
+  "motion_caps_normative_at_release": {
+    "peak_anchor_speed_frame_widths_per_s": {
+      "max": 7.5,
+      "provenance": "extrapolated_independent_design_cap_normative_at_release"
+    },
+    "peak_abs_log_scale_rate_per_s": {
+      "max": 8.0,
+      "provenance": "extrapolated_normative_at_release"
+    },
+    "min_move_duration_formula": "T >= |delta ln s| * normalized_peak_velocity_factor(mu, sigma) / 8.0 and T >= anchor_path_length * normalized_peak_factor / 7.5",
+    "full_6x_macro_zoom_min_s_at_default_easing": {
+      "entry_mu_0_13": 0.65,
+      "exit_ordinary_mu_0_94": 0.79,
+      "exit_continuous_seam_mu_0_94": 0.97
+    }
+  },
+  "motion_targets_advisory_until_rebaselined": {
+    "analysis_interval_delta_s": "1/30 [guardrail]",
+    "static_max_pct": "10 [extrapolated, advisory until re-baselined]",
+    "active_min_pct": "55 [extrapolated, advisory until re-baselined]",
+    "active_target_pct": [55, 70],
+    "zoom_active_target_pct": [50, 70],
+    "zoom_active_subset_constraint": "zoom_active_pct <= active_motion_pct",
+    "shots_range": [6, 10],
+    "median_shot_s": [1.2, 2.0],
+    "acts_range": [3, 5],
+    "cuts_on_onset_floor": "0.80 [extrapolated, advisory until re-baselined; spectral-flux, min inter-onset 120ms guardrail, plus/minus 1/30s window]"
+  },
+  "late_peak_to_early_peak_handoff": {
+    "scope": "whip_zoom_cuts_in_fast_pacing_presets (median shot < 2.5s [extrapolated])",
+    "composite_channel_formula": "sqrt((anchor_speed/7.5)^2 + (log_scale_speed/8.0)^2)",
+    "bands_advisory_until_rebaselined": {
+      "exit": [0.92, 0.96],
+      "entry": [0.06, 0.20]
+    },
+    "non_conforming_easings": ["ease-in-expo", "ease-out-expo"],
+    "authored_easing": {
+      "type": "gaussian_velocity_easing",
+      "velocity_proportional_to": "exp(-0.5 * ((u - mu)/sigma)^2)",
+      "mu_exit_default": 0.94,
+      "mu_entry_default": 0.13,
+      "sigma_default": 0.18,
+      "provenance": "extrapolated"
+    },
+    "min_move_duration_s": 0.35,
+    "min_move_frames": 12
+  },
+  "dwell": {
+    "post_commit_min_ms": 300,
+    "min_provenance": "guardrail",
+    "default_ms": 600,
+    "default_provenance": "extrapolated_only_where_static_budget_permits"
+  },
+  "seam_contract_normative_at_release": {
+    "final_frame_precedes_frame_0": true,
+    "duplicate_frame_or_one_frame_hold_forbidden": true,
+    "continuous_seam_velocity_tolerance_ratio": 0.15,
+    "continuous_seam_direction_cosine_min": 0.90,
+    "continuous_seam_sanity_range_vs_median": [0.5, 2.0],
+    "reset_seam_max_translation_step_frame_widths": 0.01,
+    "reset_seam_max_scale_ratio": 1.02
+  },
+  "audio_normative_at_release": {
+    "meter_default": "4/4 [guardrail]",
+    "bpm_range": [135, 155],
+    "bars_feasible_4_4": [7, 10],
+    "sample_rate_default_hz": 48000,
+    "integer_sample_count_exact": "M = N * Fs / fps [guardrail]",
+    "time_stretch_limit_pct": 1.0,
+    "seam_value_and_slope_continuity_percentile_max": 99.9,
+    "crossfade_ms": [5, 10],
+    "listening_qc_consecutive_loops": 10,
+    "rms_observation_only_dbfs": -37.0,
+    "rms_is_not_loudness_target": true
+  },
+  "flash_safety_normative_at_release": {
+    "standard": "WCAG 2.3.1 (W3C Recommendation normative by reference)",
+    "delivery_color_range": "SDR sRGB only (HDR non-conforming unless named, versioned HDR checker recorded)",
+    "pass_criteria": "Either <= 3 general flashes and <= 3 red flashes in any 1s rolling window including across the seam, OR combined area <= 25% of any 10-degree visual field at typical viewing distance"
+  },
+  "reduced_motion_variant_normative_at_release": {
+    "separate_fixed_framing_storyboard": true,
+    "same_frame_count_and_seam_contract": true,
+    "no_flashes": true,
+    "max_transition_scale_ratio": 1.2,
+    "crossfade_carveout_ms": [150, 250],
+    "fade_in_from_black_permitted": false,
+    "rolling_2s_max_abs_log_scale_path_and_excursion": "ln(1.2)",
+    "whole_loop_max_scale_ratio": 1.2,
+    "rolling_2s_max_translation_path_frame_widths": 0.10,
+    "whole_loop_max_camera_center_range_frame_widths": 0.10
   },
   "allowed_primitives": [
-    "P13_LIVE_WIREFRAME_MANIPULATION"
-  ],
-  "act_structure": [
-    {
-      "act": 1,
-      "name": "toolbar_hook",
-      "share_pct": [
-        0,
-        15
-      ],
-      "action": "Centered dark pill -> macro whip-zoom -> icon insert morph -> click"
-    },
-    {
-      "act": 2,
-      "name": "canvas_and_resize",
-      "share_pct": [
-        15,
-        40
-      ],
-      "action": "Whip-out to skeleton canvas -> macro zoom -> corner-handle resize with WxH badge"
-    },
-    {
-      "act": 3,
-      "name": "move_and_insert",
-      "share_pct": [
-        40,
-        95
-      ],
-      "action": "Drag-move with curved Bezier tether -> dark popover select -> drag-draw component -> macro verify"
-    },
-    {
-      "act": 4,
-      "name": "loop_reset",
-      "share_pct": [
-        95,
-        100
-      ],
-      "action": "High-speed white whip-out snapping cleanly to exact frame-0 toolbar pill"
-    }
-  ],
-  "audio": {
-    "bpm": [
-      135,
-      155
-    ],
-    "rms_dbfs_social_loop": [
-      -37.0,
-      -24.0
-    ],
-    "rms_dbfs_youtube_promo": [
-      -16.0,
-      -14.0
-    ],
-    "voiceover": false
-  },
-  "module_qa_gates": [
-    {
-      "id": "zero_title_cards",
-      "rule": "kinetic_title_cards_pct == 0"
-    },
-    {
-      "id": "flat_2d_consistency",
-      "rule": "tilt_2_5d_deg == 0"
-    },
-    {
-      "id": "loop_continuity",
-      "rule": "last_frame_matches_first_frame == true"
-    },
-    {
-      "id": "low_static",
-      "rule": "static_frames_pct <= 10"
-    }
+    "P13_LIVE_WIREFRAME_MANIPULATION (P13a only; P13b/P13c excluded as experimental stubs)",
+    "P14_IN_PLACE_TOOLBAR_MORPH"
   ],
   "ui_system_inheritance": {
     "default": "coss_ui_particles (@coss/style)",

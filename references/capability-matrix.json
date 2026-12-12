@@ -1,0 +1,45 @@
+{
+  "schema_version": "5.1.0",
+  "admitted_revision_ref": "references/admitted-spec-v3.1.0.md",
+  "scope": "exclusive_source_of_preset_capability_assignments",
+  "rules": {
+    "missing_flag_default": "allowed",
+    "validator_never_reads_missing_as_forbidden": true,
+    "precedence": "explicit_flag_over_default_allow",
+    "legacy_annotation_effect": "provenance_only_no_precedence_effect",
+    "legacy_annotation_removal_proposal_version": "v3.2.0 (see version conflict note in references/admitted-spec-v3.1.0.md; repo is at v5.1.0)",
+    "runtime_heuristic_advisory_lint": {
+      "threshold_s": 20,
+      "provenance": "extrapolated",
+      "behavior": "warns when a preset under about 20s allows either capability; never blocks and never overrides an explicit flag"
+    },
+    "title_card_test": "Functional micro-copy must be diegetic text anchored to a UI object AND either a string the real product UI actually displays (label, tooltip) or a value computed and rendered by the real product UI itself (live badge), provided the formula and units are the product's own; invented copy, invented values, text anchored to a dummy rectangle, and any standalone typographic layer are editorial title cards."
+  },
+  "presets": {
+    "micro_interaction_loop": {
+      "kinetic_title_cards": "forbidden",
+      "tilt_2_5d": "forbidden",
+      "legacy_annotation": false
+    },
+    "enterprise_sizzle": {
+      "kinetic_title_cards": "allowed",
+      "tilt_2_5d": "allowed",
+      "legacy_annotation": true
+    },
+    "agentic_workspace": {
+      "kinetic_title_cards": "allowed",
+      "tilt_2_5d": "allowed",
+      "legacy_annotation": true
+    },
+    "mobile_editorial_dark": {
+      "kinetic_title_cards": "allowed",
+      "tilt_2_5d": "allowed",
+      "legacy_annotation": true
+    },
+    "event_kinetic_teaser": {
+      "kinetic_title_cards": "allowed",
+      "tilt_2_5d": "allowed",
+      "legacy_annotation": true
+    }
+  }
+}

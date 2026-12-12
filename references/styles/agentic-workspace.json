@@ -1,5 +1,6 @@
 {
   "module_id": "agentic_workspace",
+  "capability_matrix_ref": "references/capability-matrix.json",
   "intent": "Calm, high-trust AI agent or copilot product film demonstrating realistic prompts, reasoning, and human-in-the-loop approvals.",
   "reference_benchmark": "NEkJOd-bQT4 UI segments (Apollo/EliseAI: 97.5 BPM, 0.882 onset sync, 46% vertical axis)",
   "runtime_s": [

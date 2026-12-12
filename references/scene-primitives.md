@@ -1,6 +1,10 @@
 # Scene Primitives Library (30fps)
 
-Use these 12 modular scene blueprints (verified via optical-flow and peak-frame inspection) to assemble any 20-95s AI SaaS motion video.
+Use these 13 modular scene blueprints (`P1`-`P9`, `P11`-`P14`; `P10` removed) to assemble AI SaaS motion videos.
+
+> **Registry-Level Truthfulness Rule (P13 and P14 alike)**: Only depict interactions the product actually supports.
+> **Evidence Index Gate**: Every `[observed]` primitive must cite shot index/timestamp from the analysis record in the spec rationale (`references/admitted-spec-v3.1.0.md`) before release; any element without such a citation is downgraded to `[extrapolated]` until cited.
+> **Pre-Apply ID Check Record**: `P13` already held the prior draft of `P13_LIVE_WIREFRAME_MANIPULATION` (revised in place to the admitted Change 4 spec); `P14` was the next free registry ID and is assigned to `P14_IN_PLACE_TOOLBAR_MORPH`.
 
 ## P1_KINETIC_BLUR_RACK
 
@@ -88,8 +92,40 @@ Use these 12 modular scene blueprints (verified via optical-flow and peak-frame 
 
 ## P13_LIVE_WIREFRAME_MANIPULATION
 
-- **Duration**: 1.2-4.8s (36-144 frames)
-- **Use**: Micro-interaction layout/editor demos (Benji Taylor pattern, flat orthographic 2D, `3.5x-6x` macro-zoom).
-- **Layer Stack**: Pure `#FFFFFF` canvas -> `#E5E7EB` skeleton wireframe blocks -> `#3B82F6` active selection bounds + `#141414` live `W x H` dimension badge + curved SVG Bezier drag-move tether + dark floating command popover (`#141414`).
-- **Motion**: Expo-in whip-out (`peak_pos_ratio: 0.92-0.96`) directly into expo-out macro arrival (`peak_pos_ratio: 0.06-0.20`), `26%/s` continuous zoom drift, corner-handle drag morph (`127x58 -> 104x34`), and seamless frame-0 pill reset.
-- **SFX**: `ui_click_crisp`, `chip_pop` on toolbar icon insert, `whoosh_filtered` on macro whip-zooms.
+Spatial manipulation only, composable optional sub-primitives. Subject to the registry-level truthfulness rule (only depict interactions the product actually supports) and the evidence-index gate (`references/admitted-spec-v3.1.0.md`).
+
+- **P13a — Corner-Handle Resize**:
+  - **Observed elements** `[observed]` (subject to evidence-index gate): live dimension badges, `'Suggested Resize'` micro-copy, and macro-zoom.
+  - **Extrapolated elements** `[extrapolated]`: corner-handle drag mechanism, geometry-computed badge values, snap increments, and minimum-size behavior.
+  - **Parameters**:
+    - Macro-zoom `3.5x-6x` `[observed]` (definition-mismatched per re-baselining caveat; see `references/admitted-spec-v3.1.0.md`).
+    - Handles counter-scaled constant `10-14px` at 1080p `[extrapolated]`.
+    - `W x H` badge in product units, tabular numerals, at least `28px` tall at 1080p `[extrapolated]`, values computed from actual rect geometry every frame, never hand-keyed.
+    - Cursor changes to the resize cursor on handle hover.
+- **P13b — Bezier-Tether Drag-Move**: Experimental stub, not observed, excluded from preset defaults and validators/scoring, opt-in only pending a supporting reference.
+- **P13c — Click-Drag Component Draw**: Experimental stub, not observed, excluded from preset defaults and validators/scoring, opt-in only pending a supporting reference.
+- **Shared Parameters (P13 and P14)**:
+  - Interaction animation duration alone: `0.6-1.8s` `[extrapolated]`.
+  - Post-commit dwell: at least `300ms` `[guardrail]` additional (default `600ms` `[extrapolated]` only where the static budget permits).
+  - Shot length: `entry + interaction + dwell + exit` minus declared overlaps as defined in Change 1 (`references/admitted-spec-v3.1.0.md`).
+  - Cursor states: `arrow`/`grab`/`grabbing`/`resize`/`pointer` as appropriate.
+- **SFX**: `ui_click_crisp`, `whoosh_filtered` on macro whip-zooms.
+
+## P14_IN_PLACE_TOOLBAR_MORPH
+
+Observed hook: dark pill toolbar, in-place morph inserting an icon, cursor click `[observed, subject to the evidence-index gate]`. Subject to the registry-level truthfulness rule (only depict interactions the product actually supports).
+
+- **Intra-Shot Morph Easing** (independent of the Change 2 inter-shot cut handoff): Gaussian-velocity profile with `mu 0.5` and `sigma 0.18` `[extrapolated]`, so morph velocity starts and ends at about `2%` of peak, near-rest at both ends.
+- **Sequence & Provenance**:
+  - Icon insert completes by `60-80%` of the morph `[extrapolated]`.
+  - Cursor moves to the inserted icon after the morph settles `[extrapolated]`.
+  - Cursor `arrow` to `pointer` on hover `[extrapolated]`.
+  - Click state shown on press `[extrapolated]`.
+  - At least `300ms` dwell after click `[guardrail]`.
+  - Each `P14` behavior beyond the observed hook sequence is `[extrapolated]` unless its evidence-index citation is supplied.
+- **Shared Parameters (P13 and P14)**:
+  - Interaction animation duration alone: `0.6-1.8s` `[extrapolated]`.
+  - Post-commit dwell: at least `300ms` `[guardrail]` additional (default `600ms` `[extrapolated]` only where the static budget permits).
+  - Shot length: `entry + interaction + dwell + exit` minus declared overlaps as defined in Change 1 (`references/admitted-spec-v3.1.0.md`).
+  - Cursor states: `arrow`/`grab`/`grabbing`/`resize`/`pointer` as appropriate.
+- **SFX**: `chip_pop` on toolbar icon insert, `ui_click_crisp` on click.

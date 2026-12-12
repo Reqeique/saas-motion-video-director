@@ -216,7 +216,7 @@
     },
     {
       "id": "no_generic_fades",
-      "rule": "opacity_only_fade_ins == 0 and cross_dissolves == 0"
+      "rule": "opacity_only_fade_ins == 0 and fade_in_from_black == 0 and (cross_dissolves == 0 or (variant == 'reduced_motion' and crossfade_ms in [150, 250]))"
     },
     {
       "id": "no_linear_cursor",
@@ -277,5 +277,7 @@
       12,
       24
     ]
-  }
+  },
+  "admitted_spec_ref": "references/admitted-spec-v3.1.0.md",
+  "capability_matrix_ref": "references/capability-matrix.json"
 }
