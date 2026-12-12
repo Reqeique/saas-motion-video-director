@@ -3,7 +3,7 @@ name: saas-motion-video-director
 description: Modular AI SaaS product launch and UI motion-design video director. Enforces coss ui Particles (@coss/style default colors, alpha borders, and Inter/Geist Mono fonts) via a mandatory local Vite pre-bundle pipeline for HyperFrames unless the user provides their own UI reference, enforces studio framing/camera-rig motion physics and a mandatory render audit loop (scripts/audit_render.py), and routes user intent to one self-contained style module (micro-interaction loop, enterprise 2.5D sizzle, agentic workspace demo, mobile editorial dark, or event kinetic teaser) without live-action actors. Use when creating, planning, storyboarding, scripting, or coding an AI SaaS launch video, X/Twitter product teaser, UI motion graphic ad, or Remotion/HyperFrames/After Effects brief.
 ---
 
-# SaaS Motion Video Director (Modular v5.0)
+# SaaS Motion Video Director (Modular v5.1)
 
 Direct and engineer studio-grade AI SaaS product videos by routing user intent to **one self-contained style module** and enforcing it consistently from frame 0 to the final frame, layered on top of universal motion/framing craft laws, the mandatory **coss ui Particles** build pipeline, and an automated **render-inspect-fix audit loop**.
 
@@ -21,6 +21,7 @@ Direct and engineer studio-grade AI SaaS product videos by routing user intent t
    - **Zero Dead Black Frame 0**: Frame 0 (`0.00s`) must never be a blank black screen. Start immediately on an active visual frame.
    - **55%-85% Macro Viewport Occupancy**: Focal UI surfaces must fill 55%-85% of the 1920x1080 viewport width (or bleed off edges at `3.5x-6x` macro zoom) with `>= 28px-42px` effective UI text height. Never float tiny cards in 70% empty voids and never render zoomed-out full-page dashboards (`sidebar + KPIs + chart + 6-col table`) at `1.0x`.
    - **Strict Scene Isolation**: Every scene lives in its own `position: absolute; inset: 0; overflow: hidden` container and hard-unmounts (`display: none` / `visibility: hidden`) on cut frame `F`. Zero overlapping headlines, zero text-on-text collisions, and zero mobile notch clipping.
+   - **Zero Metric-Gaming Hacks**: Strictly ban background graph-paper grids, repeating mid-video logo wiper doors, uniform Ken Burns slow-zoom creep, generic wavy SVG area charts, and text-only dark-gray toast clouds. Achieve whip velocity exclusively through real 6-10f `#camera-rig` whip-zoom cuts (`expo.in` -> hard cut -> `expo.out` + blur) and live UI interactions.
    - **Continuous Camera Rig**: Wrap scenes in `#camera-rig` with continuous drift (`scale` / pan / 2.5D orbit) and real 6-10f whip transitions (`expo.in` -> `expo.out` + transient motion blur) hitting `>= 1,500-2,500+ px/s`. Never ship 55%-95% static slideshows.
 
 3. **Mandatory Render-Inspect-Fix Loop (`scripts/audit_render.py`)**

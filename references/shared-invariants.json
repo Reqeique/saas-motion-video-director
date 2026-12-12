@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "scope": "universal_invariants_all_modules",
   "delivery": {
     "resolution_px": [
@@ -147,7 +147,11 @@
       "tiny_card_under_45pct_width_in_empty_void",
       "overlapping_scenes_or_text_on_text_collisions",
       "dual_blurry_css_radial_circles_on_black",
-      "full_zoomed_out_sidebar_kpi_chart_table_dashboard"
+      "full_zoomed_out_sidebar_kpi_chart_table_dashboard",
+      "background_graph_paper_or_matrix_grid_to_fake_motion",
+      "repeating_branded_logo_wiper_doors_between_scenes",
+      "uniform_ken_burns_slow_zoom_creep_replacing_whips",
+      "generic_wavy_svg_area_charts_and_text_only_dark_toast_clouds"
     ],
     "universal_sfx_catalog": [
       {
@@ -245,6 +249,10 @@
     {
       "id": "render_audit_passed",
       "rule": "if mp4_rendered: audit_render_py_status == 'PASS' and audit_sheet_visually_verified == true"
+    },
+    {
+      "id": "no_metric_gaming_hacks",
+      "rule": "background_graph_paper_grid == false and mid_video_logo_wiper_doors == 0 and burst_ratio_p99_over_median >= 3.0"
     }
   ],
   "studio_craft_laws": {

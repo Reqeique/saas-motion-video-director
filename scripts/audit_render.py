@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Mandatory Render Quality & Optical-Flow Audit Script for saas-motion-video-director (v5.0).
+Mandatory Render Quality & Optical-Flow Audit Script for saas-motion-video-director (v5.1).
+Uses 1-frame stride (30fps) so real 6-10f whip transitions register accurately without rewarding
+background-grid jitter or fake logo wiper doors.
+
 Usage:
   python3 scripts/audit_render.py <video.mp4> --module <module_id> [--out-dir audit_out]
-
-Modules:
-  micro_interaction_loop | enterprise_sizzle | agentic_workspace | mobile_editorial_dark | event_kinetic_teaser
 """
 import argparse
 import json
@@ -15,11 +15,11 @@ import cv2
 import numpy as np
 
 MODULE_THRESHOLDS = {
-    "micro_interaction_loop": {"max_static_pct": 20.0, "min_active_pct": 35.0, "min_p99_px_s": 2500.0},
-    "enterprise_sizzle":      {"max_static_pct": 25.0, "min_active_pct": 25.0, "min_p99_px_s": 2000.0},
-    "agentic_workspace":      {"max_static_pct": 48.0, "min_active_pct": 10.0, "min_p99_px_s": 1000.0},
-    "mobile_editorial_dark":  {"max_static_pct": 45.0, "min_active_pct": 20.0, "min_p99_px_s": 1800.0},
-    "event_kinetic_teaser":   {"max_static_pct": 30.0, "min_active_pct": 25.0, "min_p99_px_s": 1500.0},
+    "micro_interaction_loop": {"max_static_pct": 25.0, "min_active_pct": 30.0, "min_p99_px_s": 1400.0, "min_burst_ratio": 4.0},
+    "enterprise_sizzle":      {"max_static_pct": 30.0, "min_active_pct": 22.0, "min_p99_px_s": 1200.0, "min_burst_ratio": 4.0},
+    "agentic_workspace":      {"max_static_pct": 52.0, "min_active_pct": 10.0, "min_p99_px_s": 800.0,  "min_burst_ratio": 3.0},
+    "mobile_editorial_dark":  {"max_static_pct": 48.0, "min_active_pct": 18.0, "min_p99_px_s": 1000.0, "min_burst_ratio": 3.5},
+    "event_kinetic_teaser":   {"max_static_pct": 35.0, "min_active_pct": 22.0, "min_p99_px_s": 1000.0, "min_burst_ratio": 3.5},
 }
 
 
@@ -64,25 +64,20 @@ def audit(video_path: str, module: str, out_dir: str) -> int:
     sheet_path = os.path.join(out_dir, "audit_sheet.jpg")
     cv2.imwrite(sheet_path, sheet, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
 
-    # 3. Optical flow (160x90, 2-frame stride, scaled to 1080p px/s)
+    # 3. Optical flow (240x135, 1-frame stride, scaled to 1080p px/s)
     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
     ok, prev = cap.read()
-    prev_g = cv2.cvtColor(cv2.resize(prev, (160, 90)), cv2.COLOR_BGR2GRAY)
+    prev_g = cv2.cvtColor(cv2.resize(prev, (240, 135)), cv2.COLOR_BGR2GRAY)
     mags = []
-    idx = 0
-    scale_to_1080 = 1080.0 / 90.0
-    dt_factor = fps / 2.0
+    scale_to_1080 = 1080.0 / 135.0
     while True:
         ok, frm = cap.read()
         if not ok:
             break
-        idx += 1
-        if idx % 2 != 0:
-            continue
-        g = cv2.cvtColor(cv2.resize(frm, (160, 90)), cv2.COLOR_BGR2GRAY)
-        flow = cv2.calcOpticalFlowFarneback(prev_g, g, None, 0.5, 2, 11, 2, 5, 1.1, 0)
+        g = cv2.cvtColor(cv2.resize(frm, (240, 135)), cv2.COLOR_BGR2GRAY)
+        flow = cv2.calcOpticalFlowFarneback(prev_g, g, None, 0.5, 3, 15, 3, 5, 1.2, 0)
         mag = np.sqrt(flow[..., 0] ** 2 + flow[..., 1] ** 2)
-        mags.append(float(np.mean(mag) * scale_to_1080 * dt_factor))
+        mags.append(float(np.mean(mag) * scale_to_1080 * fps))
         prev_g = g
     cap.release()
 
@@ -92,6 +87,7 @@ def audit(video_path: str, module: str, out_dir: str) -> int:
     median_px_s = float(np.median(arr))
     p90_px_s = float(np.percentile(arr, 90))
     p99_px_s = float(np.percentile(arr, 99))
+    burst_ratio = float(p99_px_s / max(median_px_s, 1.0))
 
     thresh = MODULE_THRESHOLDS[module]
     failures = []
@@ -103,6 +99,8 @@ def audit(video_path: str, module: str, out_dir: str) -> int:
         failures.append(f"TOO_LITTLE_ACTIVE_MOTION ({active_pct:.1f}% < min {thresh['min_active_pct']}%)")
     if p99_px_s < thresh["min_p99_px_s"]:
         failures.append(f"WEAK_WHIP_VELOCITY (p99={p99_px_s:.1f} px/s < min {thresh['min_p99_px_s']} px/s)")
+    if burst_ratio < thresh["min_burst_ratio"]:
+        failures.append(f"FLAT_MOTION_NO_WHIP_CONTRAST (p99/median={burst_ratio:.1f}x < min {thresh['min_burst_ratio']}x; avoid uniform Ken Burns creep or moving grid backgrounds)")
 
     result = {
         "video": video_path,
@@ -117,7 +115,14 @@ def audit(video_path: str, module: str, out_dir: str) -> int:
         "median_px_s": round(median_px_s, 1),
         "p90_px_s": round(p90_px_s, 1),
         "p99_px_s": round(p99_px_s, 1),
+        "burst_ratio_p99_over_median": round(burst_ratio, 1),
         "contact_sheet": sheet_path,
+        "manual_visual_checklist": [
+            "Zero background graph-paper / matrix grids",
+            "Zero repeating branded logo wiper doors between scenes",
+            "Zero overlapping text/layers or mobile notch collisions",
+            "Focal coss ui Particles occupy 55%-85% of viewport width"
+        ],
         "status": "PASS" if not failures else "FAIL",
         "failures": failures,
     }

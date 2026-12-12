@@ -21,6 +21,10 @@ Every banned pattern below breaks the high-craft AI SaaS sizzle aesthetic. Repla
 
 ## UI and Framing
 
+- **Background graph-paper / matrix grids to fake pixel motion**: Screams low-craft template and games optical-flow checks without adding visual quality. Use clean solid `#FFFFFF` / `#FAFAFA` / `#000000` / `#06152B` studio canvases or subtle noise-textured ambient washes.
+- **Spinning branded logo wiper doors between scenes (e.g., a 3D brand card sweeping across cuts)**: Looks like a 2012 PowerPoint transition. Use true 6-10f `#camera-rig` whip-zoom cuts (`expo.in` -> hard cut -> `expo.out` + transient blur) and reserve the brand logo strictly for the single final `P7_LOGO_LOCK_OUTRO`.
+- **Uniform Ken Burns slow-zoom creep (`scale: 0.95 -> 1.15` over 3s) on static slides**: Flat, lifeless pacing. Pair crisp reading holds with real live UI interactions and high-contrast whip bursts (`p99 / median >= 3.5x`).
+- **Generic wavy SVG area charts and text-only dark-gray toast clouds**: Immediately reads as synthetic placeholder UI. Use real `@coss/style` coss ui Particles with rich typography, badges, avatars, and authentic product states.
 - **Dead black frame 0 (`0.00s` blank void)**: Kills instant autoplay retention. Frame 0 must already display the opening hero UI or kinetic typography in motion.
 - **Tiny floating cards (`< 45%` viewport width) stranded in 70% empty white/black void**: Looks like an unframed CSS sandbox. Scale focal coss ui Particles to occupy 55%-85% of the 1920x1080 viewport (with `>= 28px-42px` effective UI text).
 - **Overlapping un-unmounted scenes or semi-transparent overlays colliding with card text**: Instantly looks broken. Strictly isolate every scene in `position: absolute; inset: 0; overflow: hidden` and hard-unmount Shot `N` at the exact cut frame of Shot `N+1`.
