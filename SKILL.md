@@ -1,87 +1,53 @@
 ---
 name: saas-motion-video-director
-description: Modular AI SaaS product launch and UI motion-design video director. Enforces coss ui Particles (@coss/style default colors, alpha borders, and Inter/Geist Mono fonts) via a mandatory local Vite pre-bundle pipeline for HyperFrames unless the user provides their own UI reference, enforces studio framing/camera-rig motion physics and a mandatory render audit loop (scripts/audit_render.py), and routes user intent to one self-contained style module (micro-interaction loop, enterprise 2.5D sizzle, agentic workspace demo, mobile editorial dark, or event kinetic teaser) without live-action actors. Use when creating, planning, storyboarding, scripting, or coding an AI SaaS launch video, X/Twitter product teaser, UI motion graphic ad, or Remotion/HyperFrames/After Effects brief.
+description: Single-style AI SaaS product film director dedicated exclusively to the 2026 Editorial Agentic Product Film style (unified from Apollo/EliseAI, Meet ChatGPT Work, and Perplexity Computer): warm off-white orthographic 2D macro UI, electric violet accents, blur-rack/typed kinetic interstitials, live Working timer rails, app-icon action carousels, subagent progress tables, clickable file-chip to live artifact reveals, interactive triage/approval cards, async toasts, split-screen rolling-verb showcases, and a single dark brand climax. Enforces coss ui Particles via Vite pre-bundling and scripts/audit_render.py.
 ---
+# SaaS Motion Video Director (v6.1 — Editorial Agentic Style)
 
-# SaaS Motion Video Director (Modular v5.1)
+Direct and engineer studio-grade AI SaaS product films in **one pure, unpolluted signature style**: the **Editorial Agentic Product Film** grammar unified from **Apollo / EliseAI** (`NEkJOd-bQT4`), **Meet ChatGPT Work** (`yRc5HcGJ-Cs`), and **Perplexity Computer** (`qOsEYyQuxbU`). Every aesthetic, typographic, camera, timing, artifact-proof, and audio decision is locked to this single coherent orthographic 2D visual language — zero multi-style dilution, zero 2.5D tilt-shift gimmicks, and zero polarity strobing.
 
-Direct and engineer studio-grade AI SaaS product videos by routing user intent to **one self-contained style module** and enforcing it consistently from frame 0 to the final frame, layered on top of universal motion/framing craft laws, the admitted round-11 normative specification (`references/admitted-spec-v3.1.0.md`) and exclusive preset capability matrix (`references/capability-matrix.json`), the mandatory **coss ui Particles** build pipeline, and an automated **render-inspect-fix audit loop**.
+## Hard Requirements (Non-Negotiable)
 
-## Hard Requirements (Non-Negotiable Across Every Video)
+1. **Single-Style Visual Purity (`references/apollo-style-bible.json`)**
+   - **Surface World**: Warm paper off-white canvas (`#FCFCFA`) or crisp editorial white (`#FFFFFF`), pure white hairline cards (`#FFFFFF`, `1px solid rgba(15, 23, 42, 0.08)`), soft stone user bubbles (`#F3F4F6`), charcoal body ink (`#111827`), muted reasoning ink (`#71717A`), and a single disciplined primary accent (default electric indigo/violet `#635BFF`, or brand blue/teal if user-specified).
+   - **Strictly Orthographic 2D Macro Framing**: Zero 3D `rotateX`/`rotateY` perspective tilts or floating isometric card clouds. Use flat, razor-sharp editorial framing with smooth `1.0x → 2.6x` macro zooms onto focal prompts, reasoning rails, file chips, live artifacts, and approval cards (`55%–85%` viewport occupancy).
+   - **Polarity Discipline**: Live on the light paper canvas throughout the narrative, reserving **at most ONE** dark brand climax reveal (`#0D0E18` + luminous violet radial aura) or dark interactive artifact cutaway (e.g., dark supply-chain node graph).
+   - **Zero Dead Black Frame 0**: Frame 0 (`0.00s`) must start immediately on a lit brand emblem, desktop establisher, or macro prompt composer — never a blank black frame.
 
-1. **Default UI System & Build Enforcement (coss ui Particles)**
+2. **Default UI System & Build Enforcement (`references/coss-ui-hyperframes-pipeline.md`)**
+   - Unless the user explicitly provides their own UI reference (screenshots, Figma, brand tokens, or a named component library), **every UI surface MUST use real coss ui Particles (`@coss/style`, Base UI + Tailwind v4)** with its official `Inter` / `Geist Mono` typography, `--radius: 0.625rem`, and translucent hairline borders.
+   - When coding a HyperFrames composition, you **MUST** read and execute `references/coss-ui-hyperframes-pipeline.md`: scaffold `ui-src/` with Vite + React + Tailwind v4, build deterministic local `assets/ui/coss-bundle.js` and `assets/ui/coss-bundle.css`, and import them into `index.html`. Never hand-code fake CDN/Babel lookalikes.
 
-   Unless the user explicitly brings their own UI reference (screenshots, Figma file, brand kit, custom design tokens, or a named component library), **every UI surface and component MUST use real coss ui Particles (`https://coss.com/ui/particles`, `@coss/style` on Base UI + Tailwind CSS v4) with its exact default design tokens** (`Inter` for `--font-sans`/`--font-heading`, `Geist Mono` for `--font-mono`, `--radius: 0.625rem`, translucent alpha borders `--border`/`--input`, and official light/dark neutral + semantic palette).
+3. **AE-Verified Motion Physics & Zero-Miss Cursor Causality**
+   - **Curves**: Dominant camera & UI easing `cubic-bezier(0.33, 0, 0.00, 1)` (fast launch, long silky deceleration); snappy state snaps `cubic-bezier(0.17, 0, 0.00, 1)`; exit whip wind-ups `cubic-bezier(1.00, 0, 0.67, 1)`; Smart Bounce damped-sine overshoot (`amp=0.042, freq=2.6, decay=7.5`) on checkmark confirm, toast pops, and emblem reveals.
+   - **Kinetic Interstitials**: Centered grotesque sans (`Inter` Medium, `-0.03em` tracking, max 2 short lines), using either `180ms` word-by-word Gaussian blur-rack (`blur(10px) → 0`) or crisp fast character-typing.
+   - **Zero-Miss Cursor Causality**: Every click (`Send`, `Shown`, `Save Note`, `Allow`, `Open`, `Connect`, `New Chat`) is driven by a real macOS pointer landing on live `getBoundingClientRect()` coordinates with tactile `scale(0.88)` press compression and immediate UI state transition.
+   - **Strict Scene Isolation**: Every scene lives in its own `position: absolute; inset: 0; overflow: hidden` layer and hard-unmounts (`display: none`) on cut frame `F`. Zero overlapping text or ghost bleed.
 
-   - **Agent Enforcement Contract (HyperFrames / HTML / Code)**: You are **strictly forbidden** from hand-coding fake HTML/CSS lookalike UI cards, using Babel Standalone, or loading remote CDNs to approximate coss ui. When building a HyperFrames composition, you **MUST** read and execute `references/coss-ui-hyperframes-pipeline.md`: scaffold `ui-src/` with Vite + React + Tailwind v4, run `npx shadcn@latest init @coss/style`, mount real React coss ui components, build deterministic local `assets/ui/coss-bundle.js` and `assets/ui/coss-bundle.css`, and import them into `index.html`.
-   - **Precedence Rule**: Style modules control **camera rig, motion physics, act structure, polarity rhythm, framing, and pacing**. They do **not** replace coss ui Particles' default UI colors, borders, or fonts unless the user supplies their own UI reference. Capability flags (`kinetic_title_cards`, `tilt_2_5d`) are assigned **exclusively** in `references/capability-matrix.json`.
-
-2. **Studio Framing, Camera Rig & Layer Hygiene (`references/studio-craft-and-camera-rig.md`)**
-
-   - **Zero Dead Black Frame 0**: Frame 0 (`0.00s`) must never be a blank black screen. Start immediately on an active visual frame.
-   - **55%-85% Macro Viewport Occupancy**: Focal UI surfaces must fill 55%-85% of the 1920x1080 viewport width (or bleed off edges at `3.5x-6x` macro zoom) with `>= 28px-42px` effective UI text height. Never float tiny cards in 70% empty voids and never render zoomed-out full-page dashboards (`sidebar + KPIs + chart + 6-col table`) at `1.0x`.
-   - **Strict Scene Isolation**: Every scene lives in its own `position: absolute; inset: 0; overflow: hidden` container and hard-unmounts (`display: none` / `visibility: hidden`) on cut frame `F`. Zero overlapping headlines, zero text-on-text collisions, and zero mobile notch clipping.
-   - **Zero Metric-Gaming Hacks**: Strictly ban background graph-paper grids, repeating mid-video logo wiper doors, uniform Ken Burns slow-zoom creep, generic wavy SVG area charts, and text-only dark-gray toast clouds. Achieve whip velocity exclusively through real `#camera-rig` whip-zoom cuts (using Gaussian-velocity easing on `late_peak_to_early_peak_handoff` cuts per `references/admitted-spec-v3.1.0.md`) and live UI interactions.
-   - **Continuous Camera Rig**: Wrap scenes in `#camera-rig` with continuous drift (`scale` / pan / 2.5D orbit where `tilt_2_5d: allowed`) and real whip transitions. Never ship 55%-95% static slideshows.
-
-3. **Mandatory Render-Inspect-Fix Loop (`scripts/audit_render.py`)**
-
-   Whenever you render an `.mp4`, you **MUST** run `python3 scripts/audit_render.py <output.mp4> --module <module_id>`, verify automated `PASS` on Frame 0, `static_pct`, `active_pct`, and `p99_px_s`, and **visually inspect `audit_sheet.jpg`** for layout collisions, tiny cards, or cheap CSS blobs. Fix and re-render until all checks pass before delivering.
+4. **Mandatory Render-Inspect-Fix Loop (`scripts/audit_render.py`)**
+   - Whenever you render an `.mp4`, run `python3 scripts/audit_render.py <output.mp4>`, verify automated `PASS` on Frame 0, static/active motion envelope, and transition velocity, and **visually inspect `audit_sheet.jpg`** (plus watch the rendered `.mp4`) before delivering.
 
 ## Architecture
 
-1. **Universal Layer (Always Active)**
-
-   - `references/shared-invariants.json`: Non-negotiable laws and machine-checkable QA gates across every style.
-   - `references/admitted-spec-v3.1.0.md`: Admitted round-11 normative specification (provenance tags, re-baselining caveat, `micro_interaction_loop` audio/seam/flash/reduced-motion/cap rules, `late_peak_to_early_peak_handoff` Gaussian-velocity easing & verification, conditional skeleton-wireframe abstraction, truthfulness & evidence-index gate, and migration audit table).
-   - `references/capability-matrix.json`: Exclusive single source of `kinetic_title_cards` and `tilt_2_5d` assignments across all presets.
-   - `references/studio-craft-and-camera-rig.md`: Mandatory framing occupancy, camera-rig motion physics, layer unmount hygiene, art direction, and render audit protocol.
-   - `references/coss-ui-hyperframes-pipeline.md`: Mandatory deterministic Vite pre-bundle workflow (`ui-src/` -> `assets/ui/coss-bundle.js` + `coss-bundle.css`) for HyperFrames headless Chrome rendering.
-   - `references/anti-patterns.md`: Banned cliches and required replacements (including the reduced-motion `150-250ms` crossfade accessibility carve-out).
-   - `references/scene-primitives.md`: 13 modular 30fps scene blueprints (`P1`-`P9`, `P11`-`P14`; `P10` removed).
-   - `scripts/audit_render.py`: Automated optical-flow + frame-0 + 24-frame contact sheet verifier.
-
-2. **Style Modules (Select Exactly One Per Video)**
-
-   Never mix conflicting style modules in the same video unless the user explicitly asks for a hybrid. Load the single matching module from `references/styles/` and check its capability flags in `references/capability-matrix.json` before writing a single shot:
-
-   - `references/styles/micro-interaction-loop.json`: **10-18s Single-Interaction Seamless-Loop Teaser** (orthographic projection derived from `capability-matrix.json` `tilt_2_5d: forbidden`, `3.5x-6x` macro-zoom on designated macro shots, conditional skeleton wireframe abstraction, Gaussian-velocity `late_peak_to_early_peak_handoff`, sample-exact audio & seam contract, WCAG 2.3.1 flash safety, reduced-motion variant).
-   - `references/styles/enterprise-sizzle.json`: **60-95s B2B Launch Sizzle** (Numtera style: 2.5D tilt-shift planes, 4-7 light/dark polarity flips, Z-axis type fly-throughs, 3D card edge flips).
-   - `references/styles/agentic-workspace.json`: **45-95s AI Agent / Copilot Demo** (Apollo/EliseAI style: calm reading beats, macro prompt bar, approval card stacks with cursor clicks, gradient shimmer status, checkmark confirm wipes).
-   - `references/styles/mobile-editorial-dark.json`: **30-50s Mobile AI / Consumer Launch** (Gabi style: dark canvas, centered phone bezel, editorial chat stream, vertical whip scrolls, SVG branch diagrams).
-   - `references/styles/event-kinetic-teaser.json`: **20-35s Launch / Competition Teaser** (Moonlake/Atlas style: ambient gradient washes, word blur-rack typography, hero stat counters, 3D Z-depth parallax card clouds).
+- `references/apollo-style-bible.json`: Complete design tokens, scalable act structure (`30s / 45s / 60s / 90–114s`), optical-flow envelope, and audio/SFX arc.
+- `references/apollo-primitives.md`: The **16 unified Editorial Agentic orthographic primitives (`A1`–`A16`)** combining Apollo (`A1`–`A10`) with ChatGPT Work & Perplexity Computer (`A11`–`A16`).
+- `references/anti-patterns.md`: Banned cliches and anti-pollution rules.
+- `references/coss-ui-hyperframes-pipeline.md`: Deterministic local Vite pre-bundle workflow for coss ui Particles in HyperFrames.
+- `scripts/audit_render.py`: Automated single-style optical-flow + frame-0 + 24-frame contact sheet verifier.
 
 ## Execution Workflow
 
-### Step 1: Lock UI System & Load Core Craft Rules
+### Step 1: Load the Editorial Agentic Style Bible & Primitives
+Read `references/apollo-style-bible.json`, `references/apollo-primitives.md`, and `references/anti-patterns.md`. Lock UI components to **coss ui Particles (`@coss/style`)** unless the user provides their own UI tokens/screenshots.
 
-- Read `references/shared-invariants.json`, `references/admitted-spec-v3.1.0.md`, `references/capability-matrix.json`, and `references/studio-craft-and-camera-rig.md`.
-- If the user did **not** provide a UI reference, lock UI components, colors, borders, radius, and fonts to **coss ui Particles (`@coss/style`)**. If coding for HyperFrames, immediately load `references/coss-ui-hyperframes-pipeline.md`.
-- If the user **did** provide a UI reference, lock to their supplied UI tokens while enforcing all universal motion, framing, and audit invariants.
+### Step 2: Map the User's Product to the Scalable Act Arc
+Choose the runtime tier based on the user's request:
+- **15–30s Teaser (1 Scenario Act)**: `A2/A11` Macro Prompt -> `A3` Kinetic Interstitial -> `A4` Working Rail or `A12` App-Icon Action Carousel -> `A8` Approval Card or `A14` Clickable File Chip -> Artifact Reveal -> `A10_dark_climax` or `A16` Rolling-Verb Lockup.
+- **45–60s Launch Film (2 Scenario Acts)**: Adds a second escalating scenario with `A13` Multi-Agent Progress Table/Stack, `A14` Real Artifact Pan/Scroll/Inline Edit, and `A15` Async Toast / Connector Toggle.
+- **90–114s Flagship Film (3 Scenario Acts)**: Full 3-act escalation (`Knows` -> `Does` -> `Acts` or `Research` -> `Build` -> `Schedule`) combining `A1`–`A16`, concluding with `A10` Platform Orchestra / `A16` Split-Screen Showcase + Brand Climax.
 
-### Step 2: Route User Intent to One Style Module
+### Step 3: Output Frame-Exact Production Spec (or Build & Render)
+For every shot, specify: `shot_id`, `start_s`, `end_s`, `frame_range` (30fps or 60fps), `primitive_id` (`A1`–`A16`), `polarity` (`offwhite` or `dark_climax`), `camera_transform`, `easing`, `ui_events[]`, and `sfx_cues[]`. If coding for HyperFrames without custom user UI, execute `references/coss-ui-hyperframes-pipeline.md` first.
 
-Match the user's goal, runtime, and platform to one module:
-
-- Feature drop, design/dev tool teaser, or looping X/LinkedIn clip (`10-18s`) -> `micro-interaction-loop.json`
-- Full enterprise B2B SaaS launch or Series A/B sizzle (`60-95s`) -> `enterprise-sizzle.json`
-- Multi-step AI agent / copilot workflow proof (`45-95s`) -> `agentic-workspace.json`
-- Mobile-first AI app or visual/commerce assistant (`30-50s`) -> `mobile-editorial-dark.json`
-- High-energy announcement, event, hackathon, or short teaser (`20-35s`) -> `event-kinetic-teaser.json`
-
-State the selected module, its capability flags from `references/capability-matrix.json`, and the active UI system upfront before writing a single shot.
-
-### Step 3: Build the Module-Consistent Spec (and Pre-Bundled UI if Coding)
-
-- Follow the selected module's exact **act structure**, **allowed primitives**, **camera/UI dimension mode**, **optical-flow velocity/zoom envelope**, and **audio mix targets**, plus all normative rules in `references/admitted-spec-v3.1.0.md`.
-- When coding for HyperFrames without a custom user UI reference, execute `references/coss-ui-hyperframes-pipeline.md` (`ui-src/` Vite build -> `assets/ui/coss-bundle.js` + `assets/ui/coss-bundle.css`) and verify both files exist on disk before assembling `index.html`.
-- Apply `references/studio-craft-and-camera-rig.md` and `references/anti-patterns.md` globally (non-black frame 0, 55%-85% focal occupancy, strict scene unmount on cuts, continuous `#camera-rig` motion, zero live-action humans, `cuts_on_onset_ratio >= 0.75`).
-
-### Step 4: Output Frame-Exact Production JSON (or Rendered Video)
-
-For every shot, output: `shot_id`, `start_s`, `end_s`, `frame_range` (30fps), `primitive_id`, `ui_system`, `polarity`, `camera_transform`, `easing`, `ui_events[]`, and `sfx_cues[]`.
-
-### Step 5: Run Mandatory Audit & Verify All QA Gates
-
-- If an `.mp4` was rendered, run `python3 scripts/audit_render.py <output.mp4> --module <module_id>` and visually inspect `audit_sheet.jpg`. Fix any failures and re-render before delivery.
-- Pass every gate in `references/shared-invariants.json`, every normative rule in `references/admitted-spec-v3.1.0.md`, and every `module_qa_gates` item in the chosen `references/styles/<module>.json`.
+### Step 4: Audit & Visually Verify
+Run `python3 scripts/audit_render.py <output.mp4>` and inspect `audit_sheet.jpg` (and watch the rendered `.mp4`) until every visual, cursor, typography, and motion check passes.

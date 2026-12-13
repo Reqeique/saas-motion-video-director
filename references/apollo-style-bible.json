@@ -1,0 +1,74 @@
+{
+  "style_id": "editorial_agentic_2d",
+  "version": "6.1.0",
+  "reference_benchmarks": [
+    "Apollo / Atlas by EliseAI (ObiN Studio / Apollo Studio, 114s, NEkJOd-bQT4)",
+    "Meet ChatGPT Work (OpenAI, 100s, yRc5HcGJ-Cs)",
+    "Perplexity Computer (Perplexity, 95s, qOsEYyQuxbU)"
+  ],
+  "projection": "orthographic_2d_only",
+  "tilt_2_5d": "forbidden",
+  "tokens": {
+    "canvas_bg": "#FCFCFA",
+    "canvas_bg_alt_pure": "#FFFFFF",
+    "surface_card": "#FFFFFF",
+    "surface_user_bubble": "#F3F4F6",
+    "surface_hover_row": "#F4F4F5",
+    "border_hairline": "rgba(15, 23, 42, 0.08)",
+    "border_active_violet": "rgba(99, 91, 255, 0.38)",
+    "accent_primary": "#635BFF",
+    "accent_primary_hover": "#544AE8",
+    "accent_success": "#16A34A",
+    "accent_highlight_cell": "#FEF08A",
+    "accent_tint_bg": "rgba(99, 91, 255, 0.10)",
+    "periwinkle_backdrop": "linear-gradient(135deg, #CBD5FF 0%, #B4C2FF 48%, #D8D4FF 100%)",
+    "shimmer_gradient": "linear-gradient(90deg, #9CA3AF 0%, #4F46E5 30%, #8B5CF6 50%, #EC4899 70%, #9CA3AF 100%)",
+    "ink_primary": "#111827",
+    "ink_secondary": "#52525B",
+    "ink_muted": "#9CA3AF",
+    "dark_climax_bg": "#0D0E18",
+    "dark_climax_aura": "radial-gradient(ellipse 64% 60% at 88% 12%, rgba(139, 92, 246, 0.62), rgba(99, 91, 255, 0.22) 48%, transparent 78%)",
+    "font_sans": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_mono": "Geist Mono, ui-monospace, SFMono-Regular, monospace",
+    "radius_card": "16px",
+    "radius_button": "10px",
+    "radius_pill": "999px"
+  },
+  "motion_physics": {
+    "dominant_ease": "cubic-bezier(0.33, 0, 0.00, 1)",
+    "snappy_state_ease": "cubic-bezier(0.17, 0, 0.00, 1)",
+    "whip_exit_ease": "cubic-bezier(1.00, 0, 0.67, 1)",
+    "smart_bounce": { "dur_s": 0.24, "amp": 0.042, "freq": 2.6, "decay": 7.5 },
+    "interstitial_blur_rack": { "from_blur_px": 11, "to_blur_px": 0, "word_dur_ms": 190, "word_stagger_ms": 110, "hold_s": 0.90 },
+    "typing_cadence_cps": [28, 44],
+    "cursor_click_compress": 0.88
+  },
+  "polarity_rules": {
+    "default_polarity": "offwhite",
+    "max_dark_flips": 1,
+    "dark_flip_purpose": "Single 2.5-4.0s dark-indigo brand climax reveal ('Meet [Mark] [Product]') or single dark interactive artifact cutaway."
+  },
+  "scalable_act_tiers": {
+    "teaser_15_30s": ["A2_or_A11", "A3", "A4_or_A12", "A13_or_A6", "A14_or_A8", "A9_confirm", "A10_or_A16"],
+    "launch_45_60s": ["A1", "A2_or_A11", "A3", "A4", "A12", "A14", "A9_confirm", "A3", "A13", "A8", "A15", "A10_orchestra", "A10_dark_climax"],
+    "flagship_90_114s": ["A1", "A2_or_A11", "A3_act1", "A4", "A12", "A7_or_A14", "A9_confirm", "A3_act2", "A9_sidebar", "A2_split", "A5", "A13", "A8_stack", "A3_act3", "A6_shimmer", "A15", "A16_showcase", "A10_orchestra", "A10_dark_climax", "A3_outro"]
+  },
+  "optical_flow_targets": {
+    "max_static_pct": 52.0,
+    "min_active_pct": 14.0,
+    "min_p99_px_s": 800.0,
+    "min_burst_ratio": 3.0
+  },
+  "audio_arc": {
+    "act1_intro": "Crisp pizzicato / marimba rhythmic pulse (112-124 BPM) + optional brief voice-dictation snippet",
+    "act2_3_escalation": "Warm minimal electronic beat or driving arpeggiated synth pulse + layered chords",
+    "climax_brand_reveal": "Full cinematic chord swell + crisp sub hit on brand lockup",
+    "outro": "Clean resolve back to calm opening motif",
+    "tactile_sfx": [
+      "subtle mechanical keystrokes on live typing",
+      "crisp mouse click on Send / Shown / Save Note / Allow / Open / Connect",
+      "soft ascending chime on Checkmark Confirm morph or Ready-for-Review toast",
+      "airy micro-whoosh on vertical tool-step and app-icon transitions"
+    ]
+  }
+}
